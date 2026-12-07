@@ -1,0 +1,28 @@
+# Dependencies & build output
+node_modules
+dist
+dist-ssr
+*.local
+
+# Environment & secret files (never commit!)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+*.p12
+
+# Local tooling, deployment & agent directories
+.vercel
+.agents/
+.impeccable/
+supabase/.temp
+supabase/.branches
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+*.log
