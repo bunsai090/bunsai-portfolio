@@ -24,6 +24,7 @@ import { usePortfolio } from '@/context/PortfolioContext';
 import type { CertificateItem, ProjectItem } from '@/data/portfolio';
 import { LAB_ITEMS, type LabCategory, type LabItemMeta } from '@/data/labItems';
 import { HeroWorkbenchCard } from '@/components/home/HeroWorkbenchCard';
+import { GitHubActivityCard } from '@/components/home/GitHubActivityCard';
 import { CertificateLightbox } from '@/components/modals/CertificateLightbox';
 import { ProjectDrawer } from '@/components/modals/ProjectDrawer';
 import { PortraitLightbox, type ZoomPhoto } from '@/components/modals/PortraitLightbox';
@@ -431,6 +432,9 @@ export function HomePage() {
         <aside className="space-y-8 min-w-0">
           {/* Signature Above-the-Fold Live Workbench */}
           <HeroWorkbenchCard />
+
+          {/* Live GitHub Contributions Graph */}
+          <GitHubActivityCard />
 
           {/* Current Engineering Focus */}
           <section aria-labelledby="focus-heading" className="atelier-card p-5">
