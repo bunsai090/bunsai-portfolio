@@ -45,7 +45,7 @@ interface GitHubCommitItem {
 
 type YearRange = 'last' | '2026' | '2025' | '2024';
 
-const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
+const CACHE_TTL_MS = 2 * 60 * 1000; // 2 minutes
 
 function readCache<T>(key: string): T | null {
   try {
@@ -188,13 +188,15 @@ export function GitHubActivityCard() {
   );
 
   const fetchRecentCommits = useCallback(
-    async (signal?: AbortSignal) => {
+    async (signal?: AbortSignal, bypassCache = false) => {
       const cacheKey = `gh_commits_${username}`;
-      const cached = readCache<RecentCommit[]>(cacheKey);
-      if (cached) {
-        setCommits(cached);
-        setCommitsLoading(false);
-        return;
+      if (!bypassCache) {
+        const cached = readCache<RecentCommit[]>(cacheKey);
+        if (cached) {
+          setCommits(cached);
+          setCommitsLoading(false);
+          return;
+        }
       }
 
       setCommitsLoading(true);
@@ -340,18 +342,36 @@ export function GitHubActivityCard() {
           </h2>
         </div>
 
-        <a
-          href={profileUrl}
-          target="_blank"
-          rel="noreferrer noopener"
-          aria-label={`Open @${username} on GitHub`}
-          className="pressable inline-flex items-center gap-1 rounded-lg border border-border bg-canvas px-2 py-1 text-[11px] font-medium text-ink-secondary hover:border-border-strong hover:text-ink"
-        >
-          <span className="tabular-mono" translate="no">
-            @{username}
-          </span>
-          <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
-        </a>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => {
+              void fetchContributions(undefined, true);
+              void fetchRecentCommits(undefined, true);
+            }}
+            aria-label="Refresh GitHub activity"
+            className="pressable inline-flex h-6 w-6 items-center justify-center rounded-lg border border-border bg-canvas text-ink-muted hover:border-border-strong hover:text-ink"
+          >
+            <RefreshCw
+              className={`h-3 w-3 ${loading || commitsLoading ? 'animate-spin' : ''}`}
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+          </button>
+
+          <a
+            href={profileUrl}
+            target="_blank"
+            rel="noreferrer noopener"
+            aria-label={`Open @${username} on GitHub`}
+            className="pressable inline-flex items-center gap-1 rounded-lg border border-border bg-canvas px-2 py-1 text-[11px] font-medium text-ink-secondary hover:border-border-strong hover:text-ink"
+          >
+            <span className="tabular-mono" translate="no">
+              @{username}
+            </span>
+            <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
+          </a>
+        </div>
       </div>
 
       <div className="bg-canvas/55 p-4">
@@ -566,18 +586,20 @@ export function GitHubActivityCard() {
                       <div className="truncate text-xs font-medium text-ink group-hover:text-accent">
                         {commit.message}
                       </div>
-                      <div className="tabular-mono mt-0.5 flex items-center gap-1.5 text-[10px] text-ink-muted">
-                        <span className="text-status-live" translate="no">
+                      <div className="tabular-mono mt-0.5 flex min-w-0 items-center gap-1.5 text-[10px] text-ink-muted">
+                        <span className="shrink-0 whitespace-nowrap text-status-live" translate="no">
                           {commit.shortSha}
                         </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="truncate" translate="no">
+                        <span className="shrink-0" aria-hidden="true">·</span>
+                        <span className="min-w-0 truncate" translate="no">
                           {commit.repoName}
                         </span>
                         {commit.date && (
                           <>
-                            <span aria-hidden="true">·</span>
-                            <span>{formatCommitDate(commit.date)}</span>
+                            <span className="shrink-0" aria-hidden="true">·</span>
+                            <span className="shrink-0 whitespace-nowrap">
+                              {formatCommitDate(commit.date)}
+                            </span>
                           </>
                         )}
                       </div>
