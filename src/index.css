@@ -348,6 +348,33 @@ html.light {
     transform 240ms var(--ease-out);
 }
 
+/* Interactive 3D Flippable Atelier ID Card */
+.atelier-id-scene {
+  perspective: 1200px;
+}
+
+.atelier-id-card-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 620ms cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform;
+}
+
+.atelier-id-card-3d.is-tilting {
+  transition: transform 90ms linear;
+}
+
+.atelier-id-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.atelier-id-face-back {
+  transform: rotateY(180deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -377,6 +404,11 @@ html.light {
   .portrait-zoom-panel.is-open {
     transform: none;
     transition: opacity 120ms linear;
+  }
+
+  .atelier-id-card-3d,
+  .atelier-id-card-3d.is-tilting {
+    transition: transform 180ms linear;
   }
 
   .route-enter {

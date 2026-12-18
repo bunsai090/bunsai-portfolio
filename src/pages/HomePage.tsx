@@ -60,6 +60,7 @@ export function HomePage() {
     experience,
     skillGroups,
     certificates,
+    isHydratingInitial,
   } = usePortfolio();
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(null);
@@ -162,14 +163,21 @@ export function HomePage() {
               aria-label={`Zoom in on ${profile.fullName}'s profile picture`}
               className="group pressable relative h-28 w-28 shrink-0 cursor-zoom-in overflow-hidden rounded-2xl border border-border-strong sm:h-32 sm:w-32"
             >
-              <img
-                src={profile.portraitHeroUrl}
-                alt={`Portrait of ${profile.fullName}`}
-                width={136}
-                height={136}
-                fetchPriority="high"
-                className="atelier-img-zoom h-full w-full object-cover object-top"
-              />
+              {isHydratingInitial ? (
+                <div
+                  aria-hidden="true"
+                  className="h-full w-full animate-pulse bg-surface-raised"
+                />
+              ) : (
+                <img
+                  src={profile.portraitHeroUrl}
+                  alt={`Portrait of ${profile.fullName}`}
+                  width={136}
+                  height={136}
+                  fetchPriority="high"
+                  className="atelier-img-zoom h-full w-full object-cover object-top"
+                />
+              )}
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute right-1.5 bottom-1.5 inline-flex h-6 w-6 items-center justify-center rounded-md border border-border-strong bg-canvas/85 text-ink opacity-0 transition-opacity duration-150 group-hover:opacity-100"
@@ -296,14 +304,21 @@ export function HomePage() {
                 aria-label={`Zoom in on ${profile.shortName}'s about photo`}
                 className="group pressable relative h-24 w-24 shrink-0 cursor-zoom-in overflow-hidden rounded-xl border border-border sm:h-28 sm:w-28"
               >
-                <img
-                  src={profile.portraitAboutUrl}
-                  alt={`${profile.shortName} holding a competition champion plaque`}
-                  width={112}
-                  height={112}
-                  loading="lazy"
-                  className="atelier-img-zoom h-full w-full object-cover object-top"
-                />
+                {isHydratingInitial ? (
+                  <div
+                    aria-hidden="true"
+                    className="h-full w-full animate-pulse bg-surface-raised"
+                  />
+                ) : (
+                  <img
+                    src={profile.portraitAboutUrl}
+                    alt={`${profile.shortName} holding a competition champion plaque`}
+                    width={112}
+                    height={112}
+                    loading="lazy"
+                    className="atelier-img-zoom h-full w-full object-cover object-top"
+                  />
+                )}
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute right-1.5 bottom-1.5 inline-flex h-5 w-5 items-center justify-center rounded-md border border-border-strong bg-canvas/85 text-ink opacity-0 transition-opacity duration-150 group-hover:opacity-100"

@@ -1,103 +1,54 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { encode } from 'uqr';
 import { toast } from 'sonner';
 import { useCommand } from '@/context/CommandContext';
 import { usePortfolio } from '@/context/PortfolioContext';
+import { useRouter } from '@/context/RouterContext';
 import {
+  Atelier3DIdCard,
+  buildVCardPayload,
+  downloadVCardFile,
+  getCanonicalSiteUrl,
+} from '@/components/modals/AtelierIdCard';
+import {
+  ArrowUpRightIcon,
   CheckCircleIcon,
   CloseIcon,
   CopyIcon,
-  MapPinIcon,
   QrCodeIcon,
   SaveIcon,
 } from '@/components/icons/SolarIcons';
 
-type PassMode = 'url' | 'vcard';
-
-const CANONICAL_PORTFOLIO_URL = 'https://johnchristian-pink.vercel.app';
-
-function escapeVCard(value: string): string {
-  return value
-    .replace(/\\/g, '\\\\')
-    .replace(/\n/g, '\\n')
-    .replace(/;/g, '\\;')
-    .replace(/,/g, '\\,');
-}
-
-function splitName(fullName: string): { first: string; last: string } {
-  const parts = fullName.trim().split(/\s+/).filter(Boolean);
-  if (parts.length <= 1) return { first: parts[0] ?? 'Developer', last: '' };
-  const last = parts[parts.length - 1];
-  const first = parts.slice(0, -1).join(' ');
-  return { first, last };
-}
-
-function buildVCardPayload(
-  input: {
-    fullName: string;
-    handle: string;
-    role: string;
-    phone: string;
-    email: string;
-    location: string;
-    educationShort: string;
-  },
-  portfolioUrl: string,
-  compact: boolean
-): string {
-  const { first, last } = splitName(input.fullName);
-  const lines = [
-    'BEGIN:VCARD',
-    'VERSION:3.0',
-    `FN:${escapeVCard(input.fullName)}`,
-    `N:${escapeVCard(last)};${escapeVCard(first)};;;`,
-    `TITLE:${escapeVCard(input.role)}`,
-    input.phone ? `TEL;TYPE=CELL:${input.phone.trim()}` : '',
-    input.email ? `EMAIL;TYPE=INTERNET:${input.email.trim()}` : '',
-    `URL:${portfolioUrl}`,
-  ];
-
-  if (!compact) {
-    lines.push(
-      `NICKNAME:${escapeVCard(input.handle)}`,
-      `ADR;TYPE=HOME:;;${escapeVCard(input.location)};;;`,
-      `NOTE:${escapeVCard(input.educationShort)}`
-    );
-  }
-
-  lines.push('END:VCARD');
-  return lines.filter(Boolean).join('\r\n');
-}
+type PassMode = 'id' | 'url' | 'vcard';
 
 export function AtelierPassModal() {
   const { isPassOpen, closePass } = useCommand();
   const { profile } = usePortfolio();
+  const { navigate } = useRouter();
 
   const [rendered, setRendered] = useState(isPassOpen);
   const [visible, setVisible] = useState(false);
-  const [mode, setMode] = useState<PassMode>('url');
+  const [mode, setMode] = useState<PassMode>('id');
+  const [flipped, setFlipped] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
-  const portfolioUrl = useMemo(() => {
-    if (typeof window === 'undefined') return CANONICAL_PORTFOLIO_URL;
-    const host = window.location.hostname;
-    if (host && host !== 'localhost' && host !== '127.0.0.1') {
-      return window.location.origin;
-    }
-    return CANONICAL_PORTFOLIO_URL;
-  }, []);
+  const siteUrl = useMemo(() => getCanonicalSiteUrl(), []);
+  const idUrl = `${siteUrl}/id`;
 
   const qrPayload = useMemo(() => {
-    if (mode === 'url') return portfolioUrl;
-    return buildVCardPayload(profile, portfolioUrl, true);
-  }, [mode, portfolioUrl, profile]);
+    if (mode === 'id') return idUrl;
+    if (mode === 'url') return siteUrl;
+    return buildVCardPayload(profile, siteUrl, true);
+  }, [mode, idUrl, siteUrl, profile]);
 
-  const qrResult = useMemo(
-    () => encode(qrPayload, { ecc: 'M', border: 2 }),
-    [qrPayload]
-  );
+  const qrCaption = useMemo(() => {
+    if (mode === 'id') return idUrl.replace(/^https?:\/\//, '');
+    if (mode === 'url') return siteUrl.replace(/^https?:\/\//, '');
+    return profile.email;
+  }, [mode, idUrl, siteUrl, profile.email]);
+
+  const qrHref = mode === 'id' ? idUrl : mode === 'url' ? siteUrl : undefined;
 
   useEffect(() => {
     if (isPassOpen) {
@@ -137,37 +88,18 @@ export function AtelierPassModal() {
   }, [rendered, visible, closePass]);
 
   const handleCopyUrl = async () => {
+    const targetUrl = mode === 'url' ? siteUrl : idUrl;
     try {
-      await navigator.clipboard.writeText(portfolioUrl);
+      await navigator.clipboard.writeText(targetUrl);
       setCopiedUrl(true);
-      toast.success('Portfolio link copied');
+      toast.success('ID card link copied');
       window.setTimeout(() => setCopiedUrl(false), 1800);
     } catch {
-      toast.error(`Clipboard unavailable. URL: ${portfolioUrl}`);
+      toast.error(`Clipboard unavailable. URL: ${targetUrl}`);
     }
   };
 
-  const handleDownloadVCard = () => {
-    const vcf = buildVCardPayload(profile, portfolioUrl, false);
-    const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    const safeSlug = profile.shortName
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '');
-    link.href = url;
-    link.download = `${safeSlug || 'bunsai'}-contact.vcf`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-    toast.success('Contact card (.vcf) downloaded');
-  };
-
   if (!rendered || typeof document === 'undefined') return null;
-
-  const displayHost = portfolioUrl.replace(/^https?:\/\//, '');
 
   return createPortal(
     <div
@@ -175,7 +107,7 @@ export function AtelierPassModal() {
       aria-modal="true"
       aria-labelledby="atelier-pass-title"
       style={{ overscrollBehavior: 'contain' }}
-      className={`admin-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/78 p-4 backdrop-blur-md ${
+      className={`admin-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-5 ${
         visible ? 'is-open' : ''
       }`}
       onMouseDown={(e) => {
@@ -183,27 +115,55 @@ export function AtelierPassModal() {
       }}
     >
       <div
-        className={`admin-modal-panel w-full max-w-sm overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-[0_32px_80px_rgba(0,0,0,0.62)] ${
+        className={`admin-modal-panel flex max-h-[94dvh] w-full max-w-[460px] flex-col overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-[0_32px_80px_rgba(0,0,0,0.68)] ${
           visible ? 'is-open' : ''
         }`}
       >
-        {/* Top pass serial strip */}
-        <div className="flex items-center justify-between gap-3 border-b border-border bg-canvas/85 px-4 py-3">
-          <div className="flex min-w-0 items-center gap-2">
+        {/* Top Modal Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-canvas/85 px-4 py-3">
+          <div className="flex items-center gap-2">
             <QrCodeIcon className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
             <span
               id="atelier-pass-title"
-              className="tabular-mono truncate text-[11px] font-semibold tracking-wider text-ink uppercase"
+              className="tabular-mono text-[11px] font-semibold tracking-wider text-ink uppercase"
             >
-              ATELIER PASS // 2026
+              ATELIER 3D ID // HIRE ME
             </span>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-status-live/35 bg-status-live/10 px-2 py-0.5 text-[10px] font-medium text-status-live">
-              <span className="h-1.5 w-1.5 rounded-full bg-status-live" aria-hidden="true" />
-              <span>Active</span>
-            </span>
+            <div
+              role="tablist"
+              aria-label="Select QR target"
+              className="inline-flex rounded-lg border border-border bg-surface p-0.5"
+            >
+              {(
+                [
+                  { id: 'id', label: 'ID' },
+                  { id: 'url', label: 'Site' },
+                  { id: 'vcard', label: 'vCard' },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === tab.id}
+                  onClick={() => {
+                    setMode(tab.id);
+                    setFlipped(true);
+                  }}
+                  className={`pressable rounded-md px-2 py-1 text-[11px] font-medium ${
+                    mode === tab.id
+                      ? 'bg-accent font-semibold text-accent-ink'
+                      : 'text-ink-secondary hover:text-ink'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
             <button
               ref={closeBtnRef}
               type="button"
@@ -216,132 +176,59 @@ export function AtelierPassModal() {
           </div>
         </div>
 
-        {/* Identity Header */}
-        <div className="flex items-center gap-3.5 border-b border-border px-5 py-4">
-          <img
-            src={profile.portraitHeroUrl}
-            alt={profile.fullName}
-            width={52}
-            height={52}
-            className="h-13 w-13 shrink-0 rounded-xl border border-border-strong object-cover object-top"
+        {/* Interactive 3D Flippable ID Card Stage */}
+        <div className="flex flex-col items-center overflow-y-auto bg-canvas/55 px-4 py-5">
+          <Atelier3DIdCard
+            profile={profile}
+            qrPayload={qrPayload}
+            qrCaption={qrCaption}
+            qrHref={qrHref}
+            flipped={flipped}
+            onToggleFlip={() => setFlipped((prev) => !prev)}
+            badgeText="HIRE ME"
           />
-          <div className="min-w-0 flex-1">
-            <div className="flex items-baseline gap-2">
-              <h2 className="truncate font-display text-base font-bold text-ink">
-                {profile.shortName}
-              </h2>
-              <span className="tabular-mono shrink-0 text-[11px] text-accent" translate="no">
-                {profile.handle}
-              </span>
-            </div>
-            <p className="truncate text-xs text-ink-secondary">{profile.role}</p>
-            <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-ink-muted">
-              <MapPinIcon className="h-3 w-3 shrink-0 text-accent" aria-hidden="true" />
-              <span className="truncate">{profile.location}</span>
-            </p>
-          </div>
-        </div>
-
-        {/* Scannable QR Plate */}
-        <div className="flex flex-col items-center bg-canvas/55 px-5 py-5">
-          {/* Mode Switcher */}
-          <div
-            role="tablist"
-            aria-label="Select QR pass mode"
-            className="mb-4 inline-flex rounded-lg border border-border bg-surface p-0.5"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'url'}
-              onClick={() => setMode('url')}
-              className={`pressable rounded-md px-3 py-1 text-[11px] font-medium ${
-                mode === 'url'
-                  ? 'bg-accent font-semibold text-accent-ink'
-                  : 'text-ink-secondary hover:text-ink'
-              }`}
-            >
-              Portfolio Link
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'vcard'}
-              onClick={() => setMode('vcard')}
-              className={`pressable rounded-md px-3 py-1 text-[11px] font-medium ${
-                mode === 'vcard'
-                  ? 'bg-accent font-semibold text-accent-ink'
-                  : 'text-ink-secondary hover:text-ink'
-              }`}
-            >
-              Quick Contact (vCard)
-            </button>
-          </div>
-
-          {/* High-contrast Drafting Paper QR Card for reliable camera scanning */}
-          <div className="relative rounded-2xl border border-border-strong bg-[#F6F3EC] p-3.5 shadow-[0_12px_30px_rgba(0,0,0,0.22)]">
-            <svg
-              viewBox={`0 0 ${qrResult.size} ${qrResult.size}`}
-              className="h-48 w-48"
-              shapeRendering="crispEdges"
-              role="img"
-              aria-label={
-                mode === 'url'
-                  ? `Scannable QR code linking to ${displayHost}`
-                  : `Scannable vCard QR code for ${profile.fullName}`
-              }
-            >
-              <rect width={qrResult.size} height={qrResult.size} fill="#F6F3EC" />
-              {qrResult.data.map((row, r) =>
-                row.map((filled, c) =>
-                  filled ? (
-                    <rect
-                      key={`${r}-${c}`}
-                      x={c}
-                      y={r}
-                      width={1}
-                      height={1}
-                      fill="#171614"
-                    />
-                  ) : null
-                )
-              )}
-            </svg>
-          </div>
-
-          <p className="tabular-mono mt-3 text-center text-[11px] text-ink-secondary" translate="no">
-            {mode === 'url' ? displayHost : `${profile.email} · ${profile.phone}`}
-          </p>
-          <p className="mt-1 text-center text-[11px] text-ink-muted">
-            {mode === 'url'
-              ? 'Scan with any phone camera to open live portfolio'
-              : 'Scan to add contact straight to phone address book'}
-          </p>
         </div>
 
         {/* Footer Actions */}
-        <div className="grid grid-cols-2 gap-2.5 border-t border-border bg-surface px-4 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-surface px-4 py-3">
           <button
             type="button"
-            onClick={handleDownloadVCard}
-            className="pressable inline-flex items-center justify-center gap-1.5 rounded-xl bg-accent px-3 py-2 text-xs font-semibold text-accent-ink hover:opacity-95"
+            onClick={() => {
+              closePass();
+              navigate('/id');
+            }}
+            className="pressable inline-flex items-center gap-1 rounded-xl border border-border bg-canvas px-2.5 py-2 text-xs font-medium text-ink-secondary hover:border-border-strong hover:text-ink"
           >
-            <SaveIcon className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Save Contact (.vcf)</span>
+            <span>Open /id</span>
+            <ArrowUpRightIcon className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
 
-          <button
-            type="button"
-            onClick={handleCopyUrl}
-            className="pressable inline-flex items-center justify-center gap-1.5 rounded-xl border border-border-strong bg-canvas px-3 py-2 text-xs font-medium text-ink hover:bg-surface-raised"
-          >
-            {copiedUrl ? (
-              <CheckCircleIcon className="h-3.5 w-3.5 text-status-live" aria-hidden="true" />
-            ) : (
-              <CopyIcon className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
-            )}
-            <span>{copiedUrl ? 'Link Copied' : 'Copy Link'}</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCopyUrl}
+              className="pressable inline-flex items-center gap-1.5 rounded-xl border border-border-strong bg-canvas px-2.5 py-2 text-xs font-medium text-ink hover:bg-surface-raised"
+            >
+              {copiedUrl ? (
+                <CheckCircleIcon className="h-3.5 w-3.5 text-status-live" aria-hidden="true" />
+              ) : (
+                <CopyIcon className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
+              )}
+              <span>{copiedUrl ? 'Copied' : 'Copy Link'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                downloadVCardFile(profile, siteUrl);
+                toast.success('Contact card (.vcf) downloaded');
+              }}
+              className="pressable inline-flex items-center gap-1.5 rounded-xl bg-accent px-3 py-2 text-xs font-semibold text-accent-ink hover:opacity-95"
+            >
+              <SaveIcon className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Save .vcf</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>,
