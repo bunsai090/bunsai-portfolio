@@ -374,15 +374,15 @@ export function GitHubActivityCard() {
 
       <div className="bg-canvas/55 p-4">
         <div className="mb-2.5 flex flex-col gap-2">
-          <div className="h-4 truncate text-[11px] leading-4">
+          <div className="flex h-5 items-center overflow-hidden text-[11px] leading-5">
             {hoveredDay ? (
-              <span className="tabular-mono text-ink">
+              <span className="tabular-mono block w-full truncate text-ink">
                 {hoveredDay.count}{' '}
                 {hoveredDay.count === 1 ? 'contribution' : 'contributions'} ·{' '}
                 {formatDateLabel(hoveredDay.date)}
               </span>
             ) : (
-              <span className="tabular-mono text-ink-secondary">
+              <span className="tabular-mono block w-full truncate text-ink-secondary">
                 {loading
                   ? 'Loading contributions…'
                   : `${formattedTotal} contributions ${
@@ -457,16 +457,16 @@ export function GitHubActivityCard() {
 
             {loading && weeks.length === 0 ? (
               <div
-                className="grid gap-[1.5px]"
+                className="grid gap-[2px]"
                 style={{ gridTemplateColumns: 'repeat(53, minmax(0, 1fr))' }}
                 aria-hidden="true"
               >
                 {Array.from({ length: 53 }).map((_, wIdx) => (
-                  <div key={wIdx} className="flex flex-col gap-[1.5px]">
+                  <div key={wIdx} className="flex flex-col gap-[2px]">
                     {Array.from({ length: 7 }).map((__, dIdx) => (
                       <span
                         key={dIdx}
-                        className="aspect-square w-full rounded-[1.5px] border border-border/60 bg-canvas"
+                        className="aspect-square w-full rounded-[2px] border border-border/60 bg-canvas"
                       />
                     ))}
                   </div>
@@ -474,14 +474,14 @@ export function GitHubActivityCard() {
               </div>
             ) : (
               <div
-                className="grid gap-[1.5px]"
+                className="-m-1 grid gap-[2px] p-1"
                 style={{
                   gridTemplateColumns: `repeat(${Math.max(1, weeks.length)}, minmax(0, 1fr))`,
                 }}
-                onMouseLeave={() => setHoveredDay(null)}
+                onPointerLeave={() => setHoveredDay(null)}
               >
                 {weeks.map((week, wIdx) => (
-                  <div key={wIdx} className="flex flex-col gap-[1.5px]">
+                  <div key={wIdx} className="flex flex-col gap-[2px]">
                     {week.map((day, dIdx) => {
                       if (!day) {
                         return (
@@ -496,17 +496,17 @@ export function GitHubActivityCard() {
                         <button
                           key={day.date}
                           type="button"
-                          onMouseEnter={() => setHoveredDay(day)}
+                          onPointerEnter={() => setHoveredDay(day)}
                           onFocus={() => setHoveredDay(day)}
                           onBlur={() => setHoveredDay(null)}
                           aria-label={`${day.count} ${
                             day.count === 1 ? 'contribution' : 'contributions'
                           } on ${formatDateLabel(day.date)}`}
                           style={{ backgroundColor: getLevelStyle(day.level) }}
-                          className={`aspect-square w-full rounded-[1.5px] border transition-colors duration-150 focus-visible:ring-1 focus-visible:ring-accent focus-visible:outline-none ${
+                          className={`aspect-square w-full rounded-[2px] border focus-visible:ring-1 focus-visible:ring-accent focus-visible:outline-none ${
                             day.level === 0
-                              ? 'border-border/70'
-                              : 'border-transparent hover:border-ink/70'
+                              ? 'border-border/70 hover:border-ink/45'
+                              : 'border-transparent hover:border-ink/85'
                           }`}
                         />
                       );

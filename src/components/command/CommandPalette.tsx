@@ -10,6 +10,7 @@ import {
   LinkedinBrandIcon,
   MailIcon,
   MoonIcon,
+  QrCodeIcon,
   SearchIcon,
   SlidersIcon,
   SunIcon,
@@ -34,7 +35,7 @@ interface CommandAction {
 }
 
 export function CommandPalette() {
-  const { isOpen, close } = useCommand();
+  const { isOpen, close, openPass } = useCommand();
   const { navigate } = useRouter();
   const { theme, toggleTheme } = useTheme();
   const { profile, projects, certificates } = usePortfolio();
@@ -115,6 +116,15 @@ export function CommandPalette() {
         run: () => navigate(`/lab/${item.slug}`),
       })),
       {
+        id: 'action-atelier-pass',
+        group: 'Actions',
+        label: 'Open Atelier Pass (QR Card)',
+        hint: 'QR · vCard',
+        keywords: 'qr pass card share vcard contact portfolio devfest',
+        icon: QrCodeIcon,
+        run: () => openPass(),
+      },
+      {
         id: 'action-copy-email',
         group: 'Actions',
         label: 'Copy Email Address',
@@ -177,7 +187,7 @@ export function CommandPalette() {
       },
     ];
     return base;
-  }, [navigate, theme, toggleTheme, profile, projects.length, certificates.length]);
+  }, [navigate, theme, toggleTheme, openPass, profile, projects.length, certificates.length]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

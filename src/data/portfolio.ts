@@ -85,7 +85,7 @@ export const PROFILE: ProfileData = {
   location: 'Zamboanga City, Philippines',
   district: 'Sea Breeze, Zamboanga City',
   timeZone: 'Asia/Manila',
-  educationShort: 'BS InfoTech, 3rd Year · ZPPSU',
+  educationShort: 'BS InfoTech (Web & Mobile) · ZPPSU · GWA 1.48',
   availability: 'Available for select projects',
   tagline:
     'I build responsive React interfaces and practical full-stack systems—pairing design-first thinking in Figma with clean, maintainable code.',
@@ -98,8 +98,7 @@ export const PROFILE: ProfileData = {
     'https://bunsaiportfolio.vercel.app/assets/bunz_photo-CcFoCiTj.png',
   portraitAboutUrl:
     'https://bunsaiportfolio.vercel.app/assets/bunz_aboutme-CTo1u90q.png',
-  resumeUrl:
-    'https://bunsaiportfolio.vercel.app/assets/John_Christian_R_Saporno_Developer%20CV%20MAIN-Dpif9DVD.pdf',
+  resumeUrl: '/John_Christian_R_Saporno_Resume.pdf',
   email: 'bunsai090saporno@gmail.com',
   phone: '+63 992 575 0069',
   socials: [
@@ -283,55 +282,67 @@ export const PROJECTS: ProjectItem[] = [
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
+    id: 'build-with-ai-2026',
+    role: 'Team Recursia — Build With AI Hackathon 2026',
+    organization: 'Zamboanga City Hackathon',
+    period: 'May 2026',
+    current: true,
+    summary:
+      'Built an AI-powered waste management web prototype with automated image scanning, waste classification workflows, and interactive e-waste facility mapping.',
+    highlights: [
+      'Engineered a responsive front-end interface using React, TypeScript, Vite, and Framer Motion for real-time feedback during live demos.',
+      'Designed automated image scanning and waste classification workflows paired with interactive e-waste facility mapping.',
+    ],
+  },
+  {
     id: 'axztech-frontend',
     role: 'Front-End Developer',
     organization: 'Axztech IT Solutions',
-    period: 'May 2025 – Jul 2026',
-    current: true,
+    period: 'May 2025 – Aug 2025',
     summary:
       'Built component-based React, TypeScript, and Firebase web applications alongside Node.js server logic.',
     highlights: [
-      'Developed modern client interfaces using React, TypeScript, and component-driven architecture.',
-      'Translated business requirements into responsive, real-time Firebase workflows.',
-      'Integrated Node.js backend endpoints while maintaining strict Git version control standards.',
+      'Developed responsive web applications using React, TypeScript, and Firebase.',
+      'Created reusable UI components and user-friendly interfaces based on client requirements.',
+      'Integrated Firebase for real-time data management and used Node.js for basic backend operations.',
     ],
   },
   {
     id: 'zppsu-bsit',
-    role: 'BS in Information Technology',
-    organization: 'Zamboanga Peninsula Polytechnic State University',
-    period: 'Aug 2023 – Present',
+    role: 'BS in Information Technology (Major in Web & Mobile Systems)',
+    organization: 'Zamboanga Peninsula Polytechnic State University — CICS',
+    period: 'Aug 2023 – 2027',
     current: true,
     summary:
-      '3rd-year undergraduate focusing on frontend web engineering, software architecture, and systems administration.',
+      'BSIT undergraduate (GWA: 1.48, Dean’s Lister 2024–2025) focusing on frontend engineering, web & mobile systems, and systems maintenance.',
     highlights: [
       'Active builder of campus operational systems including QR asset maintenance and automated attendance portals.',
-      'Participant in Google Developer Group Zamboanga workshops and regional DevFest events.',
+      'Participant in Google DevFest Zamboanga Peninsula 2025 and Build With AI Hackathon 2026.',
     ],
   },
   {
     id: 'zppsu-shs-ojt',
-    role: 'Administrative Assistant (OJT)',
-    organization: 'ZPPSU Senior High School Office',
-    period: 'May 2024 – Jun 2024',
+    role: 'Administrative Assistant',
+    organization: 'ZPPSU – Senior High School Office',
+    period: 'Apr 2024 – Jun 2024',
     summary:
-      'Digitized physical student records and verified academic grade sheets for 100% administrative accuracy.',
+      'Organized and digitized student records and verified academic grade sheets for fast, accurate retrieval.',
     highlights: [
-      'Transitioned paper student files into structured, searchable digital archives.',
-      'Cross-checked grade records and executed high-volume data encoding ahead of departmental deadlines.',
+      'Organized and digitized student records for faster and easier data retrieval.',
+      'Encoded, updated, and verified student grades and academic information.',
     ],
   },
   {
     id: 'scc-lab-maintenance',
-    role: 'IT Lab & Network Maintenance',
+    role: 'IT Support / Computer Maintenance',
     organization: 'Southern City Colleges',
-    period: 'Oct 2023 – Nov 2023',
+    period: 'Oct 2023 – Dec 2023',
     summary:
-      'Maintained 30+ computer laboratory workstations, OS deployments, hardware diagnostics, and campus networking.',
+      'Maintained 30+ computer laboratory units, OS installations, hardware diagnostics, and campus networking.',
     highlights: [
-      'Performed preventive hardware diagnostics and replaced failing components across 30+ lab PCs.',
-      'Executed clean operating system and driver installations for reliable classroom uptime.',
-      'Diagnosed and resolved local network connectivity issues on site.',
+      'Maintained and cleaned 30+ computer units through hardware inspection and troubleshooting.',
+      'Installed operating systems, configured drivers, and replaced defective hardware components.',
+      'Assisted with basic networking and resolved computer connectivity issues.',
     ],
   },
 ];
@@ -353,7 +364,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     category: 'Backend & Data',
-    items: ['Node.js', 'Firebase', 'PHP', 'MySQL', 'PostgreSQL', 'FeathersJS'],
+    items: ['Node.js', 'Firebase', 'PHP', 'Laravel', 'MySQL', 'PostgreSQL', 'REST APIs', 'FeathersJS'],
   },
   {
     category: 'Tools, Mobile & Systems',
@@ -363,6 +374,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'Miro',
       'Git',
       'GitHub',
+      'Docker',
       'Flutter',
       'Vercel',
       'Arduino',
