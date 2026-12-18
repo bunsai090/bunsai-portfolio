@@ -15,7 +15,8 @@
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "sonner": "^2.0.0"
+    "sonner": "^2.0.0",
+    "uqr": "^0.1.3"
   },
   "devDependencies": {
     "@solar-icons/cli": "^2.14.0",
