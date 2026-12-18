@@ -12,6 +12,7 @@ import { ProjectsPage } from '@/pages/ProjectsPage';
 import { LabIndexPage } from '@/pages/LabIndexPage';
 import { LabDetailPage } from '@/pages/LabDetailPage';
 import { CertificatesPage } from '@/pages/CertificatesPage';
+import { IdCardPage } from '@/pages/IdCardPage';
 import { AdminPage } from '@/pages/AdminPage';
 
 function RouteView() {
@@ -33,6 +34,9 @@ function RouteView() {
   } else if (pathname === '/certificates') {
     page = <CertificatesPage />;
     routeKey = 'certificates';
+  } else if (pathname === '/id' || pathname === '/pass') {
+    page = <IdCardPage />;
+    routeKey = 'id';
   } else if (pathname === '/admin' || pathname === '/console') {
     page = <AdminPage />;
     routeKey = 'admin';
