@@ -118,11 +118,20 @@ export function CommandPalette() {
       {
         id: 'action-atelier-pass',
         group: 'Actions',
-        label: 'Open Atelier Pass (QR Card)',
-        hint: 'QR · vCard',
-        keywords: 'qr pass card share vcard contact portfolio devfest',
+        label: 'Open Atelier Pass (Hire Me ID & QR)',
+        hint: 'QR · /id',
+        keywords: 'qr pass id card hire me share vcard contact portfolio devfest',
         icon: QrCodeIcon,
         run: () => openPass(),
+      },
+      {
+        id: 'nav-id-page',
+        group: 'Navigation',
+        label: 'Open Full Digital ID Card (/id)',
+        hint: '/id',
+        keywords: 'id card hire me qr pass badge',
+        icon: QrCodeIcon,
+        run: () => navigate('/id'),
       },
       {
         id: 'action-copy-email',
