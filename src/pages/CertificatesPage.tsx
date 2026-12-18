@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, Award } from 'lucide-react';
+import { ArrowLeftIcon, AwardIcon } from '@/components/icons/SolarIcons';
 import { AppLink } from '@/context/RouterContext';
 import { usePortfolio } from '@/context/PortfolioContext';
 import type { CertificateItem } from '@/data/portfolio';
@@ -16,7 +16,7 @@ export function CertificatesPage() {
           href="/"
           className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-accent"
         >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+          <ArrowLeftIcon className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Overview</span>
         </AppLink>
 
@@ -51,7 +51,7 @@ export function CertificatesPage() {
               <div>
                 <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
                   <span className="inline-flex items-center gap-1.5">
-                    <Award className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} aria-hidden="true" />
+                    <AwardIcon className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                     <span className="truncate">{cert.issuer}</span>
                   </span>
                   <span className="tabular-mono shrink-0">{cert.date}</span>

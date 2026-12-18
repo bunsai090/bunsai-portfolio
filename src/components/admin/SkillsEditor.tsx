@@ -1,5 +1,11 @@
 import { useState, type FormEvent } from 'react';
-import { Loader2, Pencil, Plus, Save, Trash2 } from 'lucide-react';
+import {
+  LoaderIcon,
+  PencilIcon,
+  PlusIcon,
+  SaveIcon,
+  TrashIcon,
+} from '@/components/icons/SolarIcons';
 import { toast } from 'sonner';
 import { usePortfolio } from '@/context/PortfolioContext';
 import type { SkillGroup } from '@/data/portfolio';
@@ -97,7 +103,7 @@ export function SkillsEditor() {
           onClick={openCreate}
           className="pressable inline-flex items-center gap-1.5 rounded-xl bg-accent px-3.5 py-2 text-xs font-semibold text-accent-ink hover:opacity-95"
         >
-          <Plus className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+          <PlusIcon className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Add Group</span>
         </button>
       </div>
@@ -170,9 +176,9 @@ export function SkillsEditor() {
               className="pressable inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-accent-ink hover:opacity-95 disabled:opacity-60"
             >
               {saving ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.75} aria-hidden="true" />
+                <LoaderIcon className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
               ) : (
-                <Save className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <SaveIcon className="h-3.5 w-3.5" aria-hidden="true" />
               )}
               <span>{saving ? 'Saving…' : 'Save Group'}</span>
             </button>
@@ -212,7 +218,7 @@ export function SkillsEditor() {
                   onClick={() => openEdit(group, idx)}
                   className="pressable inline-flex items-center gap-1 rounded-lg border border-border bg-canvas px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:border-border-strong hover:text-ink"
                 >
-                  <Pencil className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                  <PencilIcon className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Edit</span>
                 </button>
 
@@ -241,7 +247,7 @@ export function SkillsEditor() {
                       onClick={() => setConfirmDeleteKey(rowKey)}
                       className="pressable rounded-lg border border-border bg-canvas p-1.5 text-ink-muted hover:border-border-strong hover:text-ink"
                     >
-                      <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                      <TrashIcon className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   ))}
               </div>

@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Award, Compass, FlaskConical, FolderGit2, Mail } from 'lucide-react';
+import { AwardIcon, HomeIcon, LabIcon, MailIcon, WorkIcon } from '@/components/icons/SolarIcons';
 
 const DOCK_ITEMS = [
-  { id: 'overview', label: 'Overview', icon: Compass },
-  { id: 'projects', label: 'Projects', icon: FolderGit2 },
-  { id: 'lab', label: 'Craft Lab', icon: FlaskConical },
-  { id: 'credentials', label: 'Credentials', icon: Award },
-  { id: 'contact', label: 'Contact', icon: Mail },
+  { id: 'overview', label: 'Overview', icon: HomeIcon },
+  { id: 'projects', label: 'Projects', icon: WorkIcon },
+  { id: 'lab', label: 'Craft Lab', icon: LabIcon },
+  { id: 'credentials', label: 'Credentials', icon: AwardIcon },
+  { id: 'contact', label: 'Contact', icon: MailIcon },
 ] as const;
 
 interface SpringDockDemoProps {
@@ -120,7 +120,7 @@ export function SpringDockDemo({
                     : 'border-border bg-canvas text-ink-secondary hover:text-ink'
                 }`}
               >
-                <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                <Icon className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           );

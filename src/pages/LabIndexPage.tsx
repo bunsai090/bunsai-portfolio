@@ -1,12 +1,12 @@
 import { useMemo } from 'react';
 import {
-  ArrowLeft,
-  ArrowRight,
-  Layers,
-  QrCode,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-react';
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  LayersIcon,
+  QrCodeIcon,
+  ShieldCheckIcon,
+  SparklesIcon,
+} from '@/components/icons/SolarIcons';
 import { AppLink, useRouter } from '@/context/RouterContext';
 import { LAB_ITEMS, type LabCategory, type LabItemMeta } from '@/data/labItems';
 
@@ -20,13 +20,13 @@ const CATEGORIES: Array<'All' | LabCategory> = [
 function getIcon(slug: LabItemMeta['slug']) {
   switch (slug) {
     case 'clip-path-tabs':
-      return Layers;
+      return LayersIcon;
     case 'spring-dock':
-      return Sparkles;
+      return SparklesIcon;
     case 'qr-asset-badge':
-      return QrCode;
+      return QrCodeIcon;
     case 'hold-to-confirm':
-      return ShieldCheck;
+      return ShieldCheckIcon;
   }
 }
 
@@ -52,7 +52,7 @@ export function LabIndexPage() {
           href="/"
           className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-accent"
         >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+          <ArrowLeftIcon className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Overview</span>
         </AppLink>
 
@@ -106,7 +106,7 @@ export function LabIndexPage() {
               className="atelier-card atelier-card-interactive group flex items-start gap-4 p-5"
             >
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-canvas text-accent">
-                <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                <Icon className="h-5 w-5" aria-hidden="true" />
               </div>
 
               <div className="min-w-0 flex-1">
@@ -114,9 +114,8 @@ export function LabIndexPage() {
                   <h2 className="truncate font-display text-lg font-semibold text-ink group-hover:text-accent">
                     {item.title}
                   </h2>
-                  <ArrowRight
+                  <ArrowRightIcon
                     className="atelier-arrow-nudge h-4 w-4 shrink-0 text-ink-muted group-hover:text-accent"
-                    strokeWidth={1.75}
                     aria-hidden="true"
                   />
                 </div>

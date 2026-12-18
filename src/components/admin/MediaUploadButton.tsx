@@ -1,5 +1,5 @@
 import { useRef, useState, type ChangeEvent } from 'react';
-import { Loader2, Upload } from 'lucide-react';
+import { LoaderIcon, UploadIcon } from '@/components/icons/SolarIcons';
 import { toast } from 'sonner';
 import { uploadPortfolioAsset, type MediaFolder } from '@/lib/supabase';
 
@@ -57,9 +57,9 @@ export function MediaUploadButton({
         className="pressable inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 py-2 text-xs font-medium text-ink hover:bg-surface-raised disabled:opacity-60"
       >
         {uploading ? (
-          <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.75} aria-hidden="true" />
+          <LoaderIcon className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
         ) : (
-          <Upload className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} aria-hidden="true" />
+          <UploadIcon className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
         )}
         <span>{uploading ? 'Uploading…' : label}</span>
       </button>

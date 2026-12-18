@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X } from 'lucide-react';
+import { CloseIcon } from '@/components/icons/SolarIcons';
 
 export interface ZoomPhoto {
   src: string;
@@ -101,7 +101,7 @@ export function PortraitLightbox({ photo, onClose }: PortraitLightboxProps) {
             aria-label="Close zoomed portrait"
             className="pressable inline-flex shrink-0 items-center gap-1 rounded-lg border border-border bg-canvas px-2.5 py-1 text-[11px] font-medium text-ink-muted hover:border-border-strong hover:text-ink"
           >
-            <X className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <CloseIcon className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Close</span>
           </button>
         </figcaption>

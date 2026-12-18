@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { AlertTriangle, CheckCircle2, Wrench } from 'lucide-react';
+import { CheckCircleIcon, WarningIcon, WrenchIcon, type SolarIcon } from '@/components/icons/SolarIcons';
 
 export type AssetCondition = 'operational' | 'maintenance' | 'repair';
 
@@ -11,21 +11,21 @@ interface QrAssetBadgeDemoProps {
 
 const STATUS_META: Record<
   AssetCondition,
-  { label: string; icon: typeof CheckCircle2; toneClass: string }
+  { label: string; icon: SolarIcon; toneClass: string }
 > = {
   operational: {
     label: 'Operational',
-    icon: CheckCircle2,
+    icon: CheckCircleIcon,
     toneClass: 'text-status-live border-status-live/40 bg-status-live/10',
   },
   maintenance: {
     label: 'In Maintenance',
-    icon: Wrench,
+    icon: WrenchIcon,
     toneClass: 'text-accent border-accent/40 bg-accent/10',
   },
   repair: {
     label: 'Needs Repair',
-    icon: AlertTriangle,
+    icon: WarningIcon,
     toneClass: 'text-ink border-border-strong bg-surface-raised',
   },
 };
@@ -116,7 +116,7 @@ export function QrAssetBadgeDemo({
           <div
             className={`mt-2 inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-medium ${meta.toneClass}`}
           >
-            <StatusIcon className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
+            <StatusIcon className="h-3 w-3" aria-hidden="true" />
             <span>{meta.label}</span>
           </div>
         </div>

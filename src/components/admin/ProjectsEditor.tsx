@@ -1,5 +1,12 @@
 import { useState, type FormEvent } from 'react';
-import { Loader2, Pencil, Plus, Save, Star, Trash2 } from 'lucide-react';
+import {
+  LoaderIcon,
+  PencilIcon,
+  PlusIcon,
+  SaveIcon,
+  StarIcon,
+  TrashIcon,
+} from '@/components/icons/SolarIcons';
 import { toast } from 'sonner';
 import { usePortfolio } from '@/context/PortfolioContext';
 import type { ProjectItem } from '@/data/portfolio';
@@ -144,7 +151,7 @@ export function ProjectsEditor() {
           onClick={openCreate}
           className="pressable inline-flex items-center gap-1.5 rounded-xl bg-accent px-3.5 py-2 text-xs font-semibold text-accent-ink hover:opacity-95"
         >
-          <Plus className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+          <PlusIcon className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Add Project</span>
         </button>
       </div>
@@ -342,9 +349,9 @@ export function ProjectsEditor() {
               className="pressable inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-accent-ink hover:opacity-95 disabled:opacity-60"
             >
               {saving ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.75} aria-hidden="true" />
+                <LoaderIcon className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
               ) : (
-                <Save className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <SaveIcon className="h-3.5 w-3.5" aria-hidden="true" />
               )}
               <span>{saving ? 'Saving…' : 'Save Project'}</span>
             </button>
@@ -376,7 +383,7 @@ export function ProjectsEditor() {
                   </span>
                   {project.featured && (
                     <span className="inline-flex items-center gap-1 rounded-md border border-accent/40 bg-accent/10 px-1.5 py-0.5 text-[10px] font-medium text-accent">
-                      <Star className="h-2.5 w-2.5" strokeWidth={2} aria-hidden="true" />
+                      <StarIcon className="h-2.5 w-2.5" aria-hidden="true" />
                       <span>Featured</span>
                     </span>
                   )}
@@ -393,7 +400,7 @@ export function ProjectsEditor() {
                 onClick={() => openEdit(project, idx)}
                 className="pressable inline-flex items-center gap-1 rounded-lg border border-border bg-canvas px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:border-border-strong hover:text-ink"
               >
-                <Pencil className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <PencilIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Edit</span>
               </button>
 
@@ -421,7 +428,7 @@ export function ProjectsEditor() {
                   onClick={() => setConfirmDeleteId(project.id)}
                   className="pressable rounded-lg border border-border bg-canvas p-1.5 text-ink-muted hover:border-border-strong hover:text-ink"
                 >
-                  <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                  <TrashIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               )}
             </div>

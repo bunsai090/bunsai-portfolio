@@ -1,21 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Award,
-  Copy,
-  FileText,
-  FlaskConical,
-  FolderGit2,
-  Github,
-  Home,
-  Linkedin,
-  Mail,
-  Moon,
-  Search,
-  SlidersHorizontal,
-  Sun,
-  X,
-  type LucideIcon,
-} from 'lucide-react';
+  AwardIcon,
+  CloseIcon,
+  CopyIcon,
+  FileTextIcon,
+  GithubBrandIcon,
+  HomeIcon,
+  LabIcon,
+  LinkedinBrandIcon,
+  MailIcon,
+  MoonIcon,
+  SearchIcon,
+  SlidersIcon,
+  SunIcon,
+  WorkIcon,
+  type SolarIcon,
+} from '@/components/icons/SolarIcons';
 import { toast } from 'sonner';
 import { useCommand } from '@/context/CommandContext';
 import { useRouter } from '@/context/RouterContext';
@@ -29,7 +29,7 @@ interface CommandAction {
   label: string;
   hint?: string;
   keywords: string;
-  icon: LucideIcon;
+  icon: SolarIcon;
   run: () => void;
 }
 
@@ -57,7 +57,7 @@ export function CommandPalette() {
         label: 'Go to Overview',
         hint: '/',
         keywords: 'home overview hero about',
-        icon: Home,
+        icon: HomeIcon,
         run: () => navigate('/'),
       },
       {
@@ -66,7 +66,7 @@ export function CommandPalette() {
         label: `View All ${projects.length} Projects`,
         hint: '/projects',
         keywords: 'projects work assetlink attendance axztech',
-        icon: FolderGit2,
+        icon: WorkIcon,
         run: () => navigate('/projects'),
       },
       {
@@ -75,7 +75,7 @@ export function CommandPalette() {
         label: 'Open Craft Lab',
         hint: '/lab',
         keywords: 'lab components experiments interactive primitives',
-        icon: FlaskConical,
+        icon: LabIcon,
         run: () => navigate('/lab'),
       },
       {
@@ -84,7 +84,7 @@ export function CommandPalette() {
         label: `View All ${certificates.length} Certificates`,
         hint: '/certificates',
         keywords: 'certificates credentials tesda cisco devfest',
-        icon: Award,
+        icon: AwardIcon,
         run: () => navigate('/certificates'),
       },
       {
@@ -93,7 +93,7 @@ export function CommandPalette() {
         label: 'Jump to Contact Section',
         hint: '#contact',
         keywords: 'contact message email hire',
-        icon: Mail,
+        icon: MailIcon,
         run: () => navigate('/#contact'),
       },
       {
@@ -102,7 +102,7 @@ export function CommandPalette() {
         label: 'Open Admin Console',
         hint: '/admin',
         keywords: 'admin console cms edit supabase database',
-        icon: SlidersHorizontal,
+        icon: SlidersIcon,
         run: () => navigate('/admin'),
       },
       ...LAB_ITEMS.map((item) => ({
@@ -111,7 +111,7 @@ export function CommandPalette() {
         label: item.title,
         hint: item.category,
         keywords: `${item.title} ${item.category} ${item.summary}`,
-        icon: FlaskConical,
+        icon: LabIcon,
         run: () => navigate(`/lab/${item.slug}`),
       })),
       {
@@ -120,7 +120,7 @@ export function CommandPalette() {
         label: 'Copy Email Address',
         hint: profile.email,
         keywords: 'copy email mail gmail contact',
-        icon: Copy,
+        icon: CopyIcon,
         run: async () => {
           try {
             await navigator.clipboard.writeText(profile.email);
@@ -136,7 +136,7 @@ export function CommandPalette() {
         label: 'Open Developer Resume (PDF)',
         hint: 'PDF',
         keywords: 'resume cv download pdf',
-        icon: FileText,
+        icon: FileTextIcon,
         run: () => {
           window.open(profile.resumeUrl, '_blank', 'noopener,noreferrer');
         },
@@ -147,7 +147,7 @@ export function CommandPalette() {
         label: 'Open GitHub Profile',
         hint: profile.handle,
         keywords: 'github code repositories',
-        icon: Github,
+        icon: GithubBrandIcon,
         run: () => {
           window.open(githubUrl, '_blank', 'noopener,noreferrer');
         },
@@ -158,7 +158,7 @@ export function CommandPalette() {
         label: 'Open LinkedIn Profile',
         hint: 'LinkedIn',
         keywords: 'linkedin profile network',
-        icon: Linkedin,
+        icon: LinkedinBrandIcon,
         run: () => {
           window.open(linkedinUrl, '_blank', 'noopener,noreferrer');
         },
@@ -172,7 +172,7 @@ export function CommandPalette() {
             : 'Switch to Smoked Studio (Dark)',
         hint: 'Theme',
         keywords: 'theme dark light mode appearance',
-        icon: theme === 'dark' ? Sun : Moon,
+        icon: theme === 'dark' ? SunIcon : MoonIcon,
         run: () => toggleTheme(),
       },
     ];
@@ -224,7 +224,7 @@ export function CommandPalette() {
     >
       <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
         <div className="flex items-center gap-3 border-b border-border px-4 py-3">
-          <Search className="h-4 w-4 shrink-0 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />
+          <SearchIcon className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
           <label htmlFor="command-palette-input" className="sr-only">
             Search pages, lab experiments, and actions
           </label>
@@ -261,7 +261,7 @@ export function CommandPalette() {
             aria-label="Close command palette"
             className="pressable rounded-md p-1 text-ink-muted hover:bg-surface-raised hover:text-ink"
           >
-            <X className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            <CloseIcon className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
@@ -294,7 +294,6 @@ export function CommandPalette() {
                       className={`h-4 w-4 shrink-0 ${
                         isSelected ? 'text-accent' : 'text-ink-muted'
                       }`}
-                      strokeWidth={1.75}
                       aria-hidden="true"
                     />
                     <span className="truncate font-medium">{item.label}</span>

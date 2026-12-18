@@ -1,23 +1,23 @@
 import { useMemo, useRef, useState, type FormEvent } from 'react';
 import {
-  ArrowRight,
-  ArrowUpRight,
-  Award,
-  Check,
-  ChevronDown,
-  ChevronUp,
-  Copy,
-  FileText,
-  FlaskConical,
-  Layers,
-  Mail,
-  MapPin,
-  QrCode,
-  Send,
-  ShieldCheck,
-  Sparkles,
-  ZoomIn,
-} from 'lucide-react';
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  AwardIcon,
+  CheckCircleIcon,
+  ChevronDownIcon,
+  ChevronUpIcon,
+  CopyIcon,
+  FileTextIcon,
+  LabIcon,
+  LayersIcon,
+  MailIcon,
+  MapPinIcon,
+  QrCodeIcon,
+  SendIcon,
+  ShieldCheckIcon,
+  SparklesIcon,
+  ZoomInIcon,
+} from '@/components/icons/SolarIcons';
 import { toast } from 'sonner';
 import { AppLink, useRouter } from '@/context/RouterContext';
 import { usePortfolio } from '@/context/PortfolioContext';
@@ -39,13 +39,13 @@ const LAB_CATEGORIES: Array<'All' | LabCategory> = [
 function getLabIcon(slug: LabItemMeta['slug']) {
   switch (slug) {
     case 'clip-path-tabs':
-      return Layers;
+      return LayersIcon;
     case 'spring-dock':
-      return Sparkles;
+      return SparklesIcon;
     case 'qr-asset-badge':
-      return QrCode;
+      return QrCodeIcon;
     case 'hold-to-confirm':
-      return ShieldCheck;
+      return ShieldCheckIcon;
   }
 }
 
@@ -172,7 +172,7 @@ export function HomePage() {
                 aria-hidden="true"
                 className="pointer-events-none absolute right-1.5 bottom-1.5 inline-flex h-6 w-6 items-center justify-center rounded-md border border-border-strong bg-canvas/85 text-ink opacity-0 transition-opacity duration-150 group-hover:opacity-100"
               >
-                <ZoomIn className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <ZoomInIcon className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
             </button>
 
@@ -194,7 +194,7 @@ export function HomePage() {
               </p>
 
               <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-ink-muted">
-                <MapPin className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} aria-hidden="true" />
+                <MapPinIcon className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                 <span>{profile.location}</span>
                 <span aria-hidden="true">·</span>
                 <span>{profile.educationShort}</span>
@@ -211,9 +211,9 @@ export function HomePage() {
                   rel="noreferrer noopener"
                   className="pressable inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-accent-ink hover:opacity-95"
                 >
-                  <FileText className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                  <FileTextIcon className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>View Resume</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                  <ArrowUpRightIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
 
                 <button
@@ -222,9 +222,9 @@ export function HomePage() {
                   className="pressable inline-flex items-center gap-1.5 rounded-xl border border-border-strong bg-surface px-3.5 py-2 text-xs font-medium text-ink hover:bg-surface-raised"
                 >
                   {copiedEmail ? (
-                    <Check className="h-3.5 w-3.5 text-status-live" strokeWidth={1.75} aria-hidden="true" />
+                    <CheckCircleIcon className="h-3.5 w-3.5 text-status-live" aria-hidden="true" />
                   ) : (
-                    <Copy className="h-3.5 w-3.5 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />
+                    <CopyIcon className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
                   )}
                   <span>{copiedEmail ? 'Email copied' : 'Copy Email'}</span>
                 </button>
@@ -233,7 +233,7 @@ export function HomePage() {
                   href="/lab"
                   className="pressable inline-flex items-center gap-1.5 rounded-xl border border-border bg-canvas px-3.5 py-2 text-xs font-medium text-ink-secondary hover:border-border-strong hover:text-ink"
                 >
-                  <FlaskConical className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} aria-hidden="true" />
+                  <LabIcon className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                   <span>Explore Craft Lab</span>
                 </AppLink>
               </div>
@@ -297,7 +297,7 @@ export function HomePage() {
                   aria-hidden="true"
                   className="pointer-events-none absolute right-1.5 bottom-1.5 inline-flex h-5 w-5 items-center justify-center rounded-md border border-border-strong bg-canvas/85 text-ink opacity-0 transition-opacity duration-150 group-hover:opacity-100"
                 >
-                  <ZoomIn className="h-3 w-3" strokeWidth={1.75} />
+                  <ZoomInIcon className="h-3 w-3" aria-hidden="true" />
                 </span>
               </button>
             </div>
@@ -317,7 +317,7 @@ export function HomePage() {
                 className="inline-flex items-center gap-1 text-xs font-medium text-ink-secondary hover:text-accent"
               >
                 <span>View all {projects.length}</span>
-                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <ArrowRightIcon className="h-3.5 w-3.5" aria-hidden="true" />
               </AppLink>
             </div>
 
@@ -472,9 +472,9 @@ export function HomePage() {
               >
                 <span>{stackExpanded ? 'Show less' : 'Expand all'}</span>
                 {stackExpanded ? (
-                  <ChevronUp className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                  <ChevronUpIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 ) : (
-                  <ChevronDown className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                  <ChevronDownIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
               </button>
             </div>
@@ -541,7 +541,7 @@ export function HomePage() {
             className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-ink-secondary hover:text-accent"
           >
             <span>Open full catalog</span>
-            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <ArrowRightIcon className="h-3.5 w-3.5" aria-hidden="true" />
           </AppLink>
         </div>
 
@@ -585,7 +585,7 @@ export function HomePage() {
                 className="atelier-card atelier-card-interactive group flex items-start gap-4 p-4 sm:p-5"
               >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-canvas text-accent">
-                  <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
 
                 <div className="min-w-0 flex-1">
@@ -593,9 +593,8 @@ export function HomePage() {
                     <h3 className="truncate font-display text-base font-semibold text-ink group-hover:text-accent">
                       {item.title}
                     </h3>
-                    <ArrowRight
+                    <ArrowRightIcon
                       className="atelier-arrow-nudge h-4 w-4 shrink-0 text-ink-muted group-hover:text-accent"
-                      strokeWidth={1.75}
                       aria-hidden="true"
                     />
                   </div>
@@ -628,7 +627,7 @@ export function HomePage() {
               className="inline-flex items-center gap-1 text-xs font-medium text-ink-secondary hover:text-accent"
             >
               <span>View all {certificates.length}</span>
-              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+              <ArrowRightIcon className="h-3.5 w-3.5" aria-hidden="true" />
             </AppLink>
           </div>
 
@@ -641,9 +640,8 @@ export function HomePage() {
                 className="atelier-card atelier-card-interactive pressable group flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left"
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <Award
+                  <AwardIcon
                     className="h-4 w-4 shrink-0 text-accent"
-                    strokeWidth={1.75}
                     aria-hidden="true"
                   />
                   <div className="min-w-0">
@@ -764,7 +762,7 @@ export function HomePage() {
                 type="submit"
                 className="pressable inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-accent-ink hover:opacity-95"
               >
-                <Send className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <SendIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Send via Email</span>
               </button>
 
@@ -773,7 +771,7 @@ export function HomePage() {
                 onClick={handleCopyEmail}
                 className="inline-flex items-center gap-1 text-xs text-ink-muted hover:text-ink"
               >
-                <Mail className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <MailIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Copy address</span>
               </button>
             </div>

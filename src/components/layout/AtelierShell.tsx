@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { ArrowUpRight, Command, Moon, Sun } from 'lucide-react';
+import { ArrowUpRightIcon, CommandIcon, MoonIcon, SunIcon } from '@/components/icons/SolarIcons';
 import { AppLink } from '@/context/RouterContext';
 import { useTheme } from '@/context/ThemeContext';
 import { useCommand } from '@/context/CommandContext';
@@ -97,7 +97,7 @@ export function AtelierShell({ children }: { children: ReactNode }) {
                 aria-label="Open command palette"
                 className="pressable inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:border-border-strong hover:text-ink"
               >
-                <Command className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <CommandIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">Search</span>
                 <kbd
                   translate="no"
@@ -118,9 +118,9 @@ export function AtelierShell({ children }: { children: ReactNode }) {
                 className="pressable inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-ink-secondary hover:border-border-strong hover:text-ink"
               >
                 {theme === 'dark' ? (
-                  <Sun className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  <SunIcon className="h-4 w-4" aria-hidden="true" />
                 ) : (
-                  <Moon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  <MoonIcon className="h-4 w-4" aria-hidden="true" />
                 )}
               </button>
             </div>
@@ -162,7 +162,7 @@ export function AtelierShell({ children }: { children: ReactNode }) {
                       className="inline-flex items-center gap-1 text-ink-secondary underline decoration-border-strong transition-colors duration-150 hover:text-accent hover:decoration-accent"
                     >
                       <span>{social.label}</span>
-                      <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
+                      <ArrowUpRightIcon className="h-3 w-3" aria-hidden="true" />
                     </a>
                   </li>
                 ))}
@@ -191,7 +191,7 @@ export function AtelierShell({ children }: { children: ReactNode }) {
                     className="inline-flex items-center gap-1 font-medium text-ink underline decoration-border-strong hover:text-accent hover:decoration-accent"
                   >
                     <span>Download Curriculum Vitae</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    <ArrowUpRightIcon className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </div>
               </div>

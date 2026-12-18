@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowUpRight, FolderLock, X } from 'lucide-react';
+import { ArrowUpRightIcon, CloseIcon, LockIcon } from '@/components/icons/SolarIcons';
 import type { ProjectItem } from '@/data/portfolio';
 
 interface ProjectDrawerProps {
@@ -68,7 +68,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
             aria-label="Close project details"
             className="pressable shrink-0 rounded-lg border border-border bg-canvas p-1.5 text-ink-secondary hover:border-border-strong hover:text-ink"
           >
-            <X className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            <CloseIcon className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
@@ -130,11 +130,11 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                 className="pressable inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-accent-ink hover:opacity-95"
               >
                 <span>Open GitHub Repository</span>
-                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <ArrowUpRightIcon className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             ) : (
               <span className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-canvas px-3 py-2 text-xs text-ink-muted">
-                <FolderLock className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <LockIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{project.repoLabel ?? 'Private Repository'}</span>
               </span>
             )}

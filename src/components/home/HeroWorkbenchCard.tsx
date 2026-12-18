@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, FlaskConical } from 'lucide-react';
+import { ArrowRightIcon, LabIcon } from '@/components/icons/SolarIcons';
 import { AppLink } from '@/context/RouterContext';
 import { ClipPathTabsDemo } from '@/components/lab/experiments/ClipPathTabsDemo';
 import {
@@ -20,7 +20,7 @@ export function HeroWorkbenchCard() {
     >
       <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
         <div className="flex items-center gap-2">
-          <FlaskConical className="h-4 w-4 text-accent" strokeWidth={1.75} aria-hidden="true" />
+          <LabIcon className="h-4 w-4 text-accent" aria-hidden="true" />
           <h2 className="font-display text-sm font-semibold text-ink">
             Live Workbench
           </h2>
@@ -111,7 +111,7 @@ export function HeroWorkbenchCard() {
           className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
         >
           <span>Inspect</span>
-          <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+          <ArrowRightIcon className="h-3.5 w-3.5" aria-hidden="true" />
         </AppLink>
       </div>
     </section>

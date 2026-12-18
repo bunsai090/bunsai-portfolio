@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Loader2, Plus, Save, Trash2 } from 'lucide-react';
+import { LoaderIcon, PlusIcon, SaveIcon, TrashIcon } from '@/components/icons/SolarIcons';
 import { toast } from 'sonner';
 import { usePortfolio } from '@/context/PortfolioContext';
 import type { FocusItem, ProfileData, SocialLink } from '@/data/portfolio';
@@ -350,7 +350,7 @@ export function ProfileEditor() {
             }
             className="pressable inline-flex items-center gap-1 rounded-lg border border-border bg-canvas px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:text-ink"
           >
-            <Plus className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <PlusIcon className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Add paragraph</span>
           </button>
         </div>
@@ -385,7 +385,7 @@ export function ProfileEditor() {
                   }
                   className="pressable mt-6 rounded-lg border border-border bg-canvas p-2 text-ink-muted hover:text-ink"
                 >
-                  <Trash2 className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  <TrashIcon className="h-4 w-4" aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -481,7 +481,7 @@ export function ProfileEditor() {
             }
             className="pressable inline-flex items-center gap-1 rounded-lg border border-border bg-canvas px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:text-ink"
           >
-            <Plus className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <PlusIcon className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Add social</span>
           </button>
         </div>
@@ -551,7 +551,7 @@ export function ProfileEditor() {
                 }
                 className="pressable self-end rounded-md border border-border bg-surface p-2 text-ink-muted hover:text-ink"
               >
-                <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <TrashIcon className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
           ))}
@@ -571,7 +571,7 @@ export function ProfileEditor() {
             }
             className="pressable inline-flex items-center gap-1 rounded-lg border border-border bg-canvas px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:text-ink"
           >
-            <Plus className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <PlusIcon className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Add focus</span>
           </button>
         </div>
@@ -598,7 +598,7 @@ export function ProfileEditor() {
                     }
                     className="pressable rounded-md border border-border bg-surface p-1.5 text-ink-muted hover:text-ink"
                   >
-                    <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    <TrashIcon className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 )}
               </div>
@@ -634,9 +634,9 @@ export function ProfileEditor() {
           className="pressable inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-xs font-semibold text-accent-ink hover:opacity-95 disabled:opacity-60"
         >
           {saving ? (
-            <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} aria-hidden="true" />
+            <LoaderIcon className="h-4 w-4 animate-spin" aria-hidden="true" />
           ) : (
-            <Save className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            <SaveIcon className="h-4 w-4" aria-hidden="true" />
           )}
           <span>{saving ? 'Saving…' : 'Save Profile Changes'}</span>
         </button>

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  ArrowUpRight,
-  GitCommitHorizontal,
-  RefreshCw,
-} from 'lucide-react';
+  ArrowUpRightIcon,
+  GitBranchIcon,
+  RefreshIcon,
+} from '@/components/icons/SolarIcons';
 import { usePortfolio } from '@/context/PortfolioContext';
 
 interface ContributionDay {
@@ -329,9 +329,8 @@ export function GitHubActivityCard() {
     <section aria-labelledby="github-activity-heading" className="atelier-card overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
         <div className="flex items-center gap-2">
-          <GitCommitHorizontal
+          <GitBranchIcon
             className="h-4 w-4 text-status-live"
-            strokeWidth={1.75}
             aria-hidden="true"
           />
           <h2
@@ -352,9 +351,8 @@ export function GitHubActivityCard() {
             aria-label="Refresh GitHub activity"
             className="pressable inline-flex h-6 w-6 items-center justify-center rounded-lg border border-border bg-canvas text-ink-muted hover:border-border-strong hover:text-ink"
           >
-            <RefreshCw
+            <RefreshIcon
               className={`h-3 w-3 ${loading || commitsLoading ? 'animate-spin' : ''}`}
-              strokeWidth={1.75}
               aria-hidden="true"
             />
           </button>
@@ -369,14 +367,14 @@ export function GitHubActivityCard() {
             <span className="tabular-mono" translate="no">
               @{username}
             </span>
-            <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
+            <ArrowUpRightIcon className="h-3 w-3" aria-hidden="true" />
           </a>
         </div>
       </div>
 
       <div className="bg-canvas/55 p-4">
-        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-          <div className="min-h-[1rem] text-[11px]">
+        <div className="mb-2.5 flex flex-col gap-2">
+          <div className="h-4 truncate text-[11px] leading-4">
             {hoveredDay ? (
               <span className="tabular-mono text-ink">
                 {hoveredDay.count}{' '}
@@ -394,33 +392,35 @@ export function GitHubActivityCard() {
             )}
           </div>
 
-          <div
-            role="group"
-            aria-label="Select contribution year"
-            className="inline-flex rounded-lg border border-border bg-surface p-0.5"
-          >
-            {(
-              [
-                { id: 'last', label: '1Y' },
-                { id: '2026', label: '2026' },
-                { id: '2025', label: '2025' },
-                { id: '2024', label: '2024' },
-              ] as const
-            ).map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                aria-pressed={year === option.id}
-                onClick={() => setYear(option.id)}
-                className={`tabular-mono pressable rounded-md px-1.5 py-0.5 text-[10px] font-medium ${
-                  year === option.id
-                    ? 'bg-accent text-accent-ink font-semibold'
-                    : 'text-ink-muted hover:text-ink'
-                }`}
-              >
-                {option.label}
-              </button>
-            ))}
+          <div className="flex items-center justify-between gap-2">
+            <div
+              role="group"
+              aria-label="Select contribution year"
+              className="inline-flex rounded-lg border border-border bg-surface p-0.5"
+            >
+              {(
+                [
+                  { id: 'last', label: '1Y' },
+                  { id: '2026', label: '2026' },
+                  { id: '2025', label: '2025' },
+                  { id: '2024', label: '2024' },
+                ] as const
+              ).map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  aria-pressed={year === option.id}
+                  onClick={() => setYear(option.id)}
+                  className={`tabular-mono pressable rounded-md px-1.5 py-0.5 text-[10px] font-medium ${
+                    year === option.id
+                      ? 'bg-accent text-accent-ink font-semibold'
+                      : 'text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -432,7 +432,7 @@ export function GitHubActivityCard() {
               onClick={() => void fetchContributions(undefined, true)}
               className="pressable inline-flex items-center gap-1.5 rounded-lg border border-border-strong bg-canvas px-3 py-1.5 text-xs font-medium text-ink hover:text-accent"
             >
-              <RefreshCw className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+              <RefreshIcon className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Retry</span>
             </button>
           </div>
@@ -604,9 +604,8 @@ export function GitHubActivityCard() {
                         )}
                       </div>
                     </div>
-                    <ArrowUpRight
+                    <ArrowUpRightIcon
                       className="mt-0.5 h-3 w-3 shrink-0 text-ink-muted group-hover:text-accent"
-                      strokeWidth={1.75}
                       aria-hidden="true"
                     />
                   </a>

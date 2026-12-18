@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import {
-  ArrowLeft,
-  ArrowUpRight,
-  Database,
-  Loader2,
-  Lock,
-  LogOut,
-  RefreshCw,
-} from 'lucide-react';
+  ArrowLeftIcon,
+  ArrowUpRightIcon,
+  DatabaseIcon,
+  LoaderIcon,
+  LockIcon,
+  LogOutIcon,
+  RefreshIcon,
+} from '@/components/icons/SolarIcons';
 import { toast } from 'sonner';
 import { AppLink, useRouter } from '@/context/RouterContext';
 import { usePortfolio } from '@/context/PortfolioContext';
@@ -161,13 +161,13 @@ export function AdminPage() {
           href="/"
           className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-accent"
         >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+          <ArrowLeftIcon className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Portfolio</span>
         </AppLink>
 
         <section className="atelier-card p-6 sm:p-8">
           <div className="flex items-center gap-2.5 text-accent">
-            <Database className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+            <DatabaseIcon className="h-5 w-5" aria-hidden="true" />
             <h1 className="font-display text-2xl font-bold text-ink">
               Connect Supabase to Enable the Console
             </h1>
@@ -202,7 +202,7 @@ export function AdminPage() {
   if (authLoading) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center text-xs text-ink-muted">
-        <Loader2 className="mr-2 h-4 w-4 animate-spin text-accent" strokeWidth={1.75} aria-hidden="true" />
+        <LoaderIcon className="mr-2 h-4 w-4 animate-spin text-accent" aria-hidden="true" />
         <span>Checking console session…</span>
       </div>
     );
@@ -215,13 +215,13 @@ export function AdminPage() {
           href="/"
           className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-accent"
         >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+          <ArrowLeftIcon className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Portfolio</span>
         </AppLink>
 
         <section className="atelier-card p-6 sm:p-7">
           <div className="flex items-center gap-2.5">
-            <Lock className="h-5 w-5 text-accent" strokeWidth={1.75} aria-hidden="true" />
+            <LockIcon className="h-5 w-5 text-accent" aria-hidden="true" />
             <h1 className="font-display text-2xl font-bold text-ink">
               Portfolio Console
             </h1>
@@ -278,7 +278,7 @@ export function AdminPage() {
               className="pressable inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-xs font-semibold text-accent-ink hover:opacity-95 disabled:opacity-60"
             >
               {signingIn && (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.75} aria-hidden="true" />
+                <LoaderIcon className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
               )}
               <span>{signingIn ? 'Signing in…' : 'Sign In'}</span>
             </button>
@@ -296,9 +296,9 @@ export function AdminPage() {
             href="/"
             className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-accent"
           >
-            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <ArrowLeftIcon className="h-3.5 w-3.5" aria-hidden="true" />
             <span>View Live Portfolio</span>
-            <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
+            <ArrowUpRightIcon className="h-3 w-3" aria-hidden="true" />
           </AppLink>
 
           <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink">
@@ -332,9 +332,9 @@ export function AdminPage() {
               className="pressable inline-flex items-center gap-1.5 rounded-xl bg-accent px-3.5 py-2 text-xs font-semibold text-accent-ink hover:opacity-95 disabled:opacity-60"
             >
               {seeding ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.75} aria-hidden="true" />
+                <LoaderIcon className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
               ) : (
-                <Database className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <DatabaseIcon className="h-3.5 w-3.5" aria-hidden="true" />
               )}
               <span>{seeding ? 'Seeding…' : 'Seed Default Data'}</span>
             </button>
@@ -362,7 +362,7 @@ export function AdminPage() {
               onClick={() => setConfirmSeed(true)}
               className="pressable inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-xs font-medium text-ink-secondary hover:border-border-strong hover:text-ink"
             >
-              <Database className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} aria-hidden="true" />
+              <DatabaseIcon className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
               <span>Reset to Defaults</span>
             </button>
           )}
@@ -374,9 +374,8 @@ export function AdminPage() {
             aria-label="Refresh data from Supabase"
             className="pressable inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-xs font-medium text-ink-secondary hover:border-border-strong hover:text-ink"
           >
-            <RefreshCw
+            <RefreshIcon
               className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`}
-              strokeWidth={1.75}
               aria-hidden="true"
             />
             <span>Refresh</span>
@@ -387,7 +386,7 @@ export function AdminPage() {
             onClick={handleSignOut}
             className="pressable inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-xs font-medium text-ink-secondary hover:border-border-strong hover:text-ink"
           >
-            <LogOut className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <LogOutIcon className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Sign out</span>
           </button>
         </div>

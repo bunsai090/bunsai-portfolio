@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { X } from 'lucide-react';
+import { CloseIcon } from '@/components/icons/SolarIcons';
 
 interface AdminModalProps {
   open: boolean;
@@ -88,7 +88,7 @@ export function AdminModal({ open, title, onClose, children }: AdminModalProps) 
             aria-label={`Close ${title}`}
             className="pressable rounded-lg border border-border bg-canvas p-1.5 text-ink-muted hover:border-border-strong hover:text-ink"
           >
-            <X className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            <CloseIcon className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 

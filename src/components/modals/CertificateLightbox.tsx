@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { Award, X } from 'lucide-react';
+import { AwardIcon, CloseIcon } from '@/components/icons/SolarIcons';
 import type { CertificateItem } from '@/data/portfolio';
 
 interface CertificateLightboxProps {
@@ -79,7 +79,7 @@ export function CertificateLightbox({
             aria-label="Close certificate preview"
             className="pressable shrink-0 rounded-lg border border-border bg-canvas p-1.5 text-ink-secondary hover:border-border-strong hover:text-ink"
           >
-            <X className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            <CloseIcon className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
@@ -94,7 +94,7 @@ export function CertificateLightbox({
         </div>
 
         <div className="flex items-center gap-2.5 border-t border-border px-5 py-3.5 text-xs text-ink-secondary">
-          <Award className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.75} aria-hidden="true" />
+          <AwardIcon className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
           <p>{certificate.description}</p>
         </div>
       </div>

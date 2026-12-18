@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowUpRight, FolderLock } from 'lucide-react';
+import { ArrowLeftIcon, ArrowUpRightIcon, LockIcon } from '@/components/icons/SolarIcons';
 import { AppLink, useRouter } from '@/context/RouterContext';
 import { usePortfolio } from '@/context/PortfolioContext';
 import type { ProjectItem } from '@/data/portfolio';
@@ -29,7 +29,7 @@ export function ProjectsPage() {
           href="/"
           className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-accent"
         >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+          <ArrowLeftIcon className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Overview</span>
         </AppLink>
 
@@ -148,11 +148,11 @@ export function ProjectsPage() {
                         className="inline-flex items-center gap-1 text-ink-secondary hover:text-ink"
                       >
                         <span>Repository</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                        <ArrowUpRightIcon className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     ) : (
                       <span className="inline-flex items-center gap-1 text-ink-muted">
-                        <FolderLock className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                        <LockIcon className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{project.repoLabel ?? 'Private Repo'}</span>
                       </span>
                     )}

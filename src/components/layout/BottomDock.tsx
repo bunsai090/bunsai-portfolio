@@ -1,27 +1,35 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Award, Command, FlaskConical, FolderGit2, Home, Moon, Sun } from 'lucide-react';
+import {
+  AwardIcon,
+  CommandIcon,
+  HomeIcon,
+  LabIcon,
+  MoonIcon,
+  SunIcon,
+  WorkIcon,
+} from '@/components/icons/SolarIcons';
 import { AppLink, useRouter } from '@/context/RouterContext';
 import { useTheme } from '@/context/ThemeContext';
 import { useCommand } from '@/context/CommandContext';
 
 const NAV_ITEMS = [
-  { href: '/', label: 'Home', icon: Home, match: (p: string) => p === '/' },
+  { href: '/', label: 'Home', icon: HomeIcon, match: (p: string) => p === '/' },
   {
     href: '/projects',
     label: 'Work',
-    icon: FolderGit2,
+    icon: WorkIcon,
     match: (p: string) => p.startsWith('/projects'),
   },
   {
     href: '/lab',
     label: 'Lab',
-    icon: FlaskConical,
+    icon: LabIcon,
     match: (p: string) => p.startsWith('/lab'),
   },
   {
     href: '/certificates',
     label: 'Certs',
-    icon: Award,
+    icon: AwardIcon,
     match: (p: string) => p.startsWith('/certificates'),
   },
 ] as const;
@@ -114,8 +122,7 @@ export function BottomDock() {
                 className="dock-tab pressable relative z-10 inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium text-ink-secondary hover:bg-surface-raised/70 hover:text-ink"
               >
                 <Icon
-                  className="dock-tab-icon h-3.5 w-3.5"
-                  strokeWidth={1.75}
+                  className="dock-tab-icon h-4 w-4"
                   aria-hidden="true"
                 />
                 <span className="hidden sm:inline">{item.label}</span>
@@ -138,7 +145,7 @@ export function BottomDock() {
                   key={item.href}
                   className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium text-accent-ink"
                 >
-                  <Icon className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                  <Icon className="h-4 w-4" aria-hidden="true" />
                   <span className="hidden sm:inline">{item.label}</span>
                 </span>
               );
@@ -154,9 +161,8 @@ export function BottomDock() {
           aria-label="Open command palette"
           className="dock-tab pressable inline-flex items-center gap-1 rounded-xl px-2.5 py-2 text-xs font-medium text-ink-secondary hover:bg-surface-raised hover:text-ink"
         >
-          <Command
-            className="dock-tab-icon h-3.5 w-3.5"
-            strokeWidth={1.75}
+          <CommandIcon
+            className="dock-tab-icon h-4 w-4"
             aria-hidden="true"
           />
           <span className="tabular-mono hidden md:inline" translate="no">
@@ -171,15 +177,13 @@ export function BottomDock() {
           className="dock-tab pressable inline-flex items-center justify-center rounded-xl px-2.5 py-2 text-ink-secondary hover:bg-surface-raised hover:text-ink"
         >
           {theme === 'dark' ? (
-            <Sun
-              className="dock-tab-icon h-3.5 w-3.5"
-              strokeWidth={1.75}
+            <SunIcon
+              className="dock-tab-icon h-4 w-4"
               aria-hidden="true"
             />
           ) : (
-            <Moon
-              className="dock-tab-icon h-3.5 w-3.5"
-              strokeWidth={1.75}
+            <MoonIcon
+              className="dock-tab-icon h-4 w-4"
               aria-hidden="true"
             />
           )}

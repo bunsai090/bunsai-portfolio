@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, RotateCcw, ShieldCheck } from 'lucide-react';
+import { CheckCircleIcon, RotateCcwIcon, ShieldCheckIcon } from '@/components/icons/SolarIcons';
 
 interface HoldToConfirmDemoProps {
   holdMs?: number;
@@ -67,9 +67,9 @@ export function HoldToConfirmDemo({
         >
           <span className="relative z-10 inline-flex items-center gap-2">
             {confirmed ? (
-              <Check className="h-4 w-4 text-status-live" strokeWidth={2} aria-hidden="true" />
+              <CheckCircleIcon className="h-4 w-4 text-status-live" aria-hidden="true" />
             ) : (
-              <ShieldCheck className="h-4 w-4 text-accent" strokeWidth={1.75} aria-hidden="true" />
+              <ShieldCheckIcon className="h-4 w-4 text-accent" aria-hidden="true" />
             )}
             <span>{confirmed ? 'Build deployed' : holding ? 'Keep holding…' : label}</span>
           </span>
@@ -86,9 +86,9 @@ export function HoldToConfirmDemo({
             className="pointer-events-none absolute inset-0 z-20 inline-flex items-center justify-center gap-2 bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink"
           >
             {confirmed ? (
-              <Check className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+              <CheckCircleIcon className="h-4 w-4" aria-hidden="true" />
             ) : (
-              <ShieldCheck className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              <ShieldCheckIcon className="h-4 w-4" aria-hidden="true" />
             )}
             <span>{confirmed ? 'Build deployed' : holding ? 'Keep holding…' : label}</span>
           </span>
@@ -105,7 +105,7 @@ export function HoldToConfirmDemo({
             aria-label="Reset hold confirmation demo"
             className="pressable inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2.5 text-xs font-medium text-ink-secondary hover:border-border-strong hover:text-ink"
           >
-            <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <RotateCcwIcon className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Reset</span>
           </button>
         )}

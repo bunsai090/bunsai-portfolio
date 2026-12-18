@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeftIcon } from '@/components/icons/SolarIcons';
 import { AppLink } from '@/context/RouterContext';
 import { LAB_ITEMS } from '@/data/labItems';
 import { Workbench } from '@/components/workbench/Workbench';
@@ -36,7 +36,7 @@ export function LabDetailPage({ slug }: { slug: string }) {
           href="/lab"
           className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-accent"
         >
-          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+          <ArrowLeftIcon className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to Craft Lab</span>
         </AppLink>
         <h1 className="font-display text-2xl font-bold text-ink">
@@ -70,7 +70,7 @@ export function LabDetailPage({ slug }: { slug: string }) {
             href="/lab"
             className="inline-flex items-center gap-1.5 font-medium hover:text-accent"
           >
-            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <ArrowLeftIcon className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Craft Lab</span>
           </AppLink>
           <span aria-hidden="true">/</span>

@@ -4,7 +4,13 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { Check, Code2, Copy, Eye, RotateCcw } from 'lucide-react';
+import {
+  CheckCircleIcon,
+  CodeIcon,
+  CopyIcon,
+  EyeIcon,
+  RotateCcwIcon,
+} from '@/components/icons/SolarIcons';
 import { toast } from 'sonner';
 import type { LabPropSpec } from '@/data/labItems';
 
@@ -88,7 +94,7 @@ function Stage({
                 : 'text-ink-secondary hover:text-ink'
             }`}
           >
-            <Eye className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <EyeIcon className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Preview</span>
           </button>
           <button
@@ -102,7 +108,7 @@ function Stage({
                 : 'text-ink-secondary hover:text-ink'
             }`}
           >
-            <Code2 className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <CodeIcon className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Code</span>
           </button>
         </div>
@@ -114,9 +120,9 @@ function Stage({
             className="pressable inline-flex items-center gap-1.5 rounded-lg border border-border bg-canvas px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:border-border-strong hover:text-ink"
           >
             {copiedUsage ? (
-              <Check className="h-3.5 w-3.5 text-status-live" strokeWidth={1.75} aria-hidden="true" />
+              <CheckCircleIcon className="h-3.5 w-3.5 text-status-live" aria-hidden="true" />
             ) : (
-              <Copy className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+              <CopyIcon className="h-3.5 w-3.5" aria-hidden="true" />
             )}
             <span>Copy usage</span>
           </button>
@@ -126,9 +132,9 @@ function Stage({
             className="pressable inline-flex items-center gap-1.5 rounded-lg border border-border bg-canvas px-2.5 py-1.5 text-xs font-medium text-ink-secondary hover:border-border-strong hover:text-ink"
           >
             {copiedSource ? (
-              <Check className="h-3.5 w-3.5 text-status-live" strokeWidth={1.75} aria-hidden="true" />
+              <CheckCircleIcon className="h-3.5 w-3.5 text-status-live" aria-hidden="true" />
             ) : (
-              <Copy className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+              <CopyIcon className="h-3.5 w-3.5" aria-hidden="true" />
             )}
             <span>Copy source</span>
           </button>
@@ -168,7 +174,7 @@ function Controls({ children }: { children: ReactNode }) {
             onClick={onReset}
             className="pressable inline-flex items-center gap-1.5 rounded-lg border border-border bg-canvas px-2.5 py-1 text-xs font-medium text-ink-secondary hover:border-border-strong hover:text-ink"
           >
-            <RotateCcw className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
+            <RotateCcwIcon className="h-3 w-3" aria-hidden="true" />
             <span>Reset</span>
           </button>
         )}
