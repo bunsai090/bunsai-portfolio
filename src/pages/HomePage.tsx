@@ -20,6 +20,7 @@ import {
 } from '@/components/icons/SolarIcons';
 import { toast } from 'sonner';
 import { AppLink, useRouter } from '@/context/RouterContext';
+import { useCommand } from '@/context/CommandContext';
 import { usePortfolio } from '@/context/PortfolioContext';
 import type { CertificateItem, ProjectItem } from '@/data/portfolio';
 import { LAB_ITEMS, type LabCategory, type LabItemMeta } from '@/data/labItems';
@@ -51,6 +52,7 @@ function getLabIcon(slug: LabItemMeta['slug']) {
 
 export function HomePage() {
   const { getQueryParam, setQueryParam } = useRouter();
+  const { openPass } = useCommand();
   const {
     profile,
     currentFocus,
@@ -236,6 +238,15 @@ export function HomePage() {
                   <LabIcon className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                   <span>Explore Craft Lab</span>
                 </AppLink>
+
+                <button
+                  type="button"
+                  onClick={openPass}
+                  className="pressable inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-medium text-ink-secondary hover:border-border-strong hover:text-ink"
+                >
+                  <QrCodeIcon className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                  <span>Atelier Pass</span>
+                </button>
               </div>
             </div>
           </div>
