@@ -13,16 +13,22 @@ interface CommandContextValue {
   open: () => void;
   close: () => void;
   toggle: () => void;
+  isPassOpen: boolean;
+  openPass: () => void;
+  closePass: () => void;
 }
 
 const CommandContext = createContext<CommandContextValue | null>(null);
 
 export function CommandProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isPassOpen, setIsPassOpen] = useState(false);
   const lastActiveRef = useRef<HTMLElement | null>(null);
+  const lastPassActiveRef = useRef<HTMLElement | null>(null);
 
   const open = useCallback(() => {
     lastActiveRef.current = document.activeElement as HTMLElement | null;
+    setIsPassOpen(false);
     setIsOpen(true);
   }, []);
 
@@ -34,6 +40,7 @@ export function CommandProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggle = useCallback(() => {
+    setIsPassOpen(false);
     setIsOpen((prev) => {
       if (!prev) {
         lastActiveRef.current = document.activeElement as HTMLElement | null;
@@ -43,6 +50,19 @@ export function CommandProvider({ children }: { children: ReactNode }) {
         lastActiveRef.current?.focus();
       });
       return false;
+    });
+  }, []);
+
+  const openPass = useCallback(() => {
+    lastPassActiveRef.current = document.activeElement as HTMLElement | null;
+    setIsOpen(false);
+    setIsPassOpen(true);
+  }, []);
+
+  const closePass = useCallback(() => {
+    setIsPassOpen(false);
+    requestAnimationFrame(() => {
+      lastPassActiveRef.current?.focus();
     });
   }, []);
 
@@ -62,7 +82,17 @@ export function CommandProvider({ children }: { children: ReactNode }) {
   }, [isOpen, toggle, close]);
 
   return (
-    <CommandContext.Provider value={{ isOpen, open, close, toggle }}>
+    <CommandContext.Provider
+      value={{
+        isOpen,
+        open,
+        close,
+        toggle,
+        isPassOpen,
+        openPass,
+        closePass,
+      }}
+    >
       {children}
     </CommandContext.Provider>
   );
