@@ -6,6 +6,7 @@ import { PortfolioProvider } from '@/context/PortfolioContext';
 import { AtelierShell } from '@/components/layout/AtelierShell';
 import { BottomDock } from '@/components/layout/BottomDock';
 import { CommandPalette } from '@/components/command/CommandPalette';
+import { AtelierPassModal } from '@/components/modals/AtelierPassModal';
 import { HomePage } from '@/pages/HomePage';
 import { ProjectsPage } from '@/pages/ProjectsPage';
 import { LabIndexPage } from '@/pages/LabIndexPage';
@@ -54,6 +55,7 @@ function AppContent() {
       </AtelierShell>
       <BottomDock />
       <CommandPalette />
+      <AtelierPassModal />
       <Toaster
         position="bottom-right"
         theme={theme}
