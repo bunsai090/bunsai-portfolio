@@ -157,7 +157,17 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
             safeHref(row.portrait_hero_url) || PROFILE.portraitHeroUrl,
           portraitAboutUrl:
             safeHref(row.portrait_about_url) || PROFILE.portraitAboutUrl,
-          resumeUrl: safeHref(row.resume_url) || PROFILE.resumeUrl,
+          resumeUrl:
+            (() => {
+              const dbResume = safeHref(row.resume_url);
+              if (
+                !dbResume ||
+                dbResume.includes('John_Christian_R_Saporno_Developer%20CV%20MAIN')
+              ) {
+                return PROFILE.resumeUrl;
+              }
+              return dbResume;
+            })(),
           email: String(row.email ?? PROFILE.email),
           phone: String(row.phone ?? PROFILE.phone),
           socials: asSocialArray(row.socials),
