@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -82,6 +83,82 @@ function toSlug(input: string): string {
     .replace(/(^-|-$)/g, '');
 }
 
+const PORTFOLIO_CACHE_KEY = 'atelier_portfolio_snapshot_v1';
+
+interface PortfolioSnapshot {
+  profile: ProfileData;
+  currentFocus: FocusItem[];
+  projects: ProjectItem[];
+  experience: ExperienceItem[];
+  skillGroups: SkillGroup[];
+  certificates: CertificateItem[];
+  hasDatabaseData: boolean;
+}
+
+function readCachedSnapshot(): PortfolioSnapshot | null {
+  try {
+    if (typeof window === 'undefined') return null;
+    const raw = window.localStorage.getItem(PORTFOLIO_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<PortfolioSnapshot>;
+    if (!parsed || !parsed.profile || typeof parsed.profile !== 'object') {
+      return null;
+    }
+    return {
+      profile: {
+        ...PROFILE,
+        ...parsed.profile,
+        portraitHeroUrl:
+          safeHref(parsed.profile.portraitHeroUrl) || PROFILE.portraitHeroUrl,
+        portraitAboutUrl:
+          safeHref(parsed.profile.portraitAboutUrl) || PROFILE.portraitAboutUrl,
+        resumeUrl: (() => {
+          const cachedResume = safeHref(parsed.profile.resumeUrl);
+          if (
+            !cachedResume ||
+            cachedResume.includes('John_Christian_R_Saporno_Developer%20CV%20MAIN')
+          ) {
+            return PROFILE.resumeUrl;
+          }
+          return cachedResume;
+        })(),
+      },
+      currentFocus:
+        Array.isArray(parsed.currentFocus) && parsed.currentFocus.length > 0
+          ? parsed.currentFocus
+          : CURRENT_FOCUS,
+      projects:
+        Array.isArray(parsed.projects) && parsed.projects.length > 0
+          ? parsed.projects
+          : PROJECTS,
+      experience:
+        Array.isArray(parsed.experience) && parsed.experience.length > 0
+          ? parsed.experience
+          : EXPERIENCE,
+      skillGroups:
+        Array.isArray(parsed.skillGroups) && parsed.skillGroups.length > 0
+          ? parsed.skillGroups
+          : SKILL_GROUPS,
+      certificates:
+        Array.isArray(parsed.certificates) && parsed.certificates.length > 0
+          ? parsed.certificates
+          : CERTIFICATES,
+      hasDatabaseData: Boolean(parsed.hasDatabaseData),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedSnapshot(snapshot: PortfolioSnapshot) {
+  try {
+    if (typeof window === 'undefined') return;
+    window.localStorage.setItem(PORTFOLIO_CACHE_KEY, JSON.stringify(snapshot));
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
+
 interface PortfolioContextValue {
   profile: ProfileData;
   currentFocus: FocusItem[];
@@ -90,6 +167,7 @@ interface PortfolioContextValue {
   skillGroups: SkillGroup[];
   certificates: CertificateItem[];
   loading: boolean;
+  isHydratingInitial: boolean;
   source: 'supabase' | 'fallback';
   hasDatabaseData: boolean;
   refresh: () => Promise<void>;
@@ -108,23 +186,48 @@ interface PortfolioContextValue {
 const PortfolioContext = createContext<PortfolioContextValue | null>(null);
 
 export function PortfolioProvider({ children }: { children: ReactNode }) {
-  const [profile, setProfile] = useState<ProfileData>(PROFILE);
-  const [currentFocus, setCurrentFocus] = useState<FocusItem[]>(CURRENT_FOCUS);
-  const [projects, setProjects] = useState<ProjectItem[]>(PROJECTS);
-  const [experience, setExperience] = useState<ExperienceItem[]>(EXPERIENCE);
-  const [skillGroups, setSkillGroups] = useState<SkillGroup[]>(SKILL_GROUPS);
-  const [certificates, setCertificates] = useState<CertificateItem[]>(CERTIFICATES);
-  const [loading, setLoading] = useState<boolean>(isSupabaseConfigured);
-  const [hasDatabaseData, setHasDatabaseData] = useState<boolean>(false);
+  const initialCache = useMemo(() => readCachedSnapshot(), []);
+  const [profile, setProfile] = useState<ProfileData>(
+    () => initialCache?.profile ?? PROFILE
+  );
+  const [currentFocus, setCurrentFocus] = useState<FocusItem[]>(
+    () => initialCache?.currentFocus ?? CURRENT_FOCUS
+  );
+  const [projects, setProjects] = useState<ProjectItem[]>(
+    () => initialCache?.projects ?? PROJECTS
+  );
+  const [experience, setExperience] = useState<ExperienceItem[]>(
+    () => initialCache?.experience ?? EXPERIENCE
+  );
+  const [skillGroups, setSkillGroups] = useState<SkillGroup[]>(
+    () => initialCache?.skillGroups ?? SKILL_GROUPS
+  );
+  const [certificates, setCertificates] = useState<CertificateItem[]>(
+    () => initialCache?.certificates ?? CERTIFICATES
+  );
+  const [hasSnapshot, setHasSnapshot] = useState<boolean>(() =>
+    Boolean(initialCache)
+  );
+  const hasSnapshotRef = useRef<boolean>(Boolean(initialCache));
+  const [loading, setLoading] = useState<boolean>(
+    () => isSupabaseConfigured && !initialCache
+  );
+  const [hasDatabaseData, setHasDatabaseData] = useState<boolean>(
+    () => initialCache?.hasDatabaseData ?? false
+  );
 
   const refresh = useCallback(async () => {
     if (!supabase || !isSupabaseConfigured) {
       setLoading(false);
       setHasDatabaseData(false);
+      hasSnapshotRef.current = true;
+      setHasSnapshot(true);
       return;
     }
 
-    setLoading(true);
+    if (!hasSnapshotRef.current) {
+      setLoading(true);
+    }
     try {
       const [profileRes, projectsRes, expRes, skillsRes, certsRes] = await Promise.all([
         supabase.from('site_profile').select('*').eq('id', 1).maybeSingle(),
@@ -135,11 +238,17 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       ]);
 
       let anyDbRows = false;
+      let nextProfile = PROFILE;
+      let nextFocus = CURRENT_FOCUS;
+      let nextProjects = PROJECTS;
+      let nextExperience = EXPERIENCE;
+      let nextSkillGroups = SKILL_GROUPS;
+      let nextCertificates = CERTIFICATES;
 
       if (!profileRes.error && profileRes.data) {
         anyDbRows = true;
         const row = profileRes.data;
-        setProfile({
+        nextProfile = {
           fullName: String(row.full_name ?? PROFILE.fullName),
           shortName: String(row.short_name ?? PROFILE.shortName),
           handle: String(row.handle ?? PROFILE.handle),
@@ -171,91 +280,94 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
           email: String(row.email ?? PROFILE.email),
           phone: String(row.phone ?? PROFILE.phone),
           socials: asSocialArray(row.socials),
-        });
+        };
         const focusList = asFocusArray(row.current_focus);
-        setCurrentFocus(focusList.length > 0 ? focusList : CURRENT_FOCUS);
-      } else {
-        setProfile(PROFILE);
-        setCurrentFocus(CURRENT_FOCUS);
+        nextFocus = focusList.length > 0 ? focusList : CURRENT_FOCUS;
       }
 
       if (!projectsRes.error && projectsRes.data && projectsRes.data.length > 0) {
         anyDbRows = true;
-        setProjects(
-          projectsRes.data.map((row) => ({
-            id: String(row.id),
-            slug: row.slug ? String(row.slug) : undefined,
-            title: String(row.title ?? ''),
-            category: String(row.category ?? ''),
-            year: String(row.year ?? ''),
-            featured: Boolean(row.featured),
-            summary: String(row.summary ?? ''),
-            highlights: asStringArray(row.highlights),
-            stack: asStringArray(row.stack),
-            repoUrl: row.repo_url ? safeHref(row.repo_url) || null : null,
-            repoLabel: row.repo_label ? String(row.repo_label) : undefined,
-            imageUrl: safeHref(row.image_url),
-            sortOrder: typeof row.sort_order === 'number' ? row.sort_order : 0,
-          }))
-        );
-      } else {
-        setProjects(PROJECTS);
+        nextProjects = projectsRes.data.map((row) => ({
+          id: String(row.id),
+          slug: row.slug ? String(row.slug) : undefined,
+          title: String(row.title ?? ''),
+          category: String(row.category ?? ''),
+          year: String(row.year ?? ''),
+          featured: Boolean(row.featured),
+          summary: String(row.summary ?? ''),
+          highlights: asStringArray(row.highlights),
+          stack: asStringArray(row.stack),
+          repoUrl: row.repo_url ? safeHref(row.repo_url) || null : null,
+          repoLabel: row.repo_label ? String(row.repo_label) : undefined,
+          imageUrl: safeHref(row.image_url),
+          sortOrder: typeof row.sort_order === 'number' ? row.sort_order : 0,
+        }));
       }
 
       if (!expRes.error && expRes.data && expRes.data.length > 0) {
         anyDbRows = true;
-        setExperience(
-          expRes.data.map((row) => ({
-            id: String(row.id),
-            role: String(row.role ?? ''),
-            organization: String(row.organization ?? ''),
-            period: String(row.period ?? ''),
-            current: Boolean(row.current),
-            summary: String(row.summary ?? ''),
-            highlights: asStringArray(row.highlights),
-            sortOrder: typeof row.sort_order === 'number' ? row.sort_order : 0,
-          }))
-        );
-      } else {
-        setExperience(EXPERIENCE);
+        nextExperience = expRes.data.map((row) => ({
+          id: String(row.id),
+          role: String(row.role ?? ''),
+          organization: String(row.organization ?? ''),
+          period: String(row.period ?? ''),
+          current: Boolean(row.current),
+          summary: String(row.summary ?? ''),
+          highlights: asStringArray(row.highlights),
+          sortOrder: typeof row.sort_order === 'number' ? row.sort_order : 0,
+        }));
       }
 
       if (!skillsRes.error && skillsRes.data && skillsRes.data.length > 0) {
         anyDbRows = true;
-        setSkillGroups(
-          skillsRes.data.map((row) => ({
-            id: String(row.id),
-            category: String(row.category ?? ''),
-            items: asStringArray(row.items),
-            sortOrder: typeof row.sort_order === 'number' ? row.sort_order : 0,
-          }))
-        );
-      } else {
-        setSkillGroups(SKILL_GROUPS);
+        nextSkillGroups = skillsRes.data.map((row) => ({
+          id: String(row.id),
+          category: String(row.category ?? ''),
+          items: asStringArray(row.items),
+          sortOrder: typeof row.sort_order === 'number' ? row.sort_order : 0,
+        }));
       }
 
       if (!certsRes.error && certsRes.data && certsRes.data.length > 0) {
         anyDbRows = true;
-        setCertificates(
-          certsRes.data.map((row) => ({
-            id: String(row.id),
-            title: String(row.title ?? ''),
-            issuer: String(row.issuer ?? ''),
-            date: String(row.date ?? ''),
-            credentialCode: row.credential_code
-              ? String(row.credential_code)
-              : undefined,
-            description: String(row.description ?? ''),
-            imageUrl: safeHref(row.image_url),
-            sortOrder: typeof row.sort_order === 'number' ? row.sort_order : 0,
-          }))
-        );
-      } else {
-        setCertificates(CERTIFICATES);
+        nextCertificates = certsRes.data.map((row) => ({
+          id: String(row.id),
+          title: String(row.title ?? ''),
+          issuer: String(row.issuer ?? ''),
+          date: String(row.date ?? ''),
+          credentialCode: row.credential_code
+            ? String(row.credential_code)
+            : undefined,
+          description: String(row.description ?? ''),
+          imageUrl: safeHref(row.image_url),
+          sortOrder: typeof row.sort_order === 'number' ? row.sort_order : 0,
+        }));
       }
 
+      setProfile(nextProfile);
+      setCurrentFocus(nextFocus);
+      setProjects(nextProjects);
+      setExperience(nextExperience);
+      setSkillGroups(nextSkillGroups);
+      setCertificates(nextCertificates);
       setHasDatabaseData(anyDbRows);
+      hasSnapshotRef.current = true;
+      setHasSnapshot(true);
+
+      if (anyDbRows) {
+        writeCachedSnapshot({
+          profile: nextProfile,
+          currentFocus: nextFocus,
+          projects: nextProjects,
+          experience: nextExperience,
+          skillGroups: nextSkillGroups,
+          certificates: nextCertificates,
+          hasDatabaseData: anyDbRows,
+        });
+      }
     } finally {
+      hasSnapshotRef.current = true;
+      setHasSnapshot(true);
       setLoading(false);
     }
   }, []);
@@ -585,6 +697,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       skillGroups,
       certificates,
       loading,
+      isHydratingInitial: loading && !hasSnapshot,
       source: hasDatabaseData ? 'supabase' : 'fallback',
       hasDatabaseData,
       refresh,
@@ -607,6 +720,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       skillGroups,
       certificates,
       loading,
+      hasSnapshot,
       hasDatabaseData,
       refresh,
       saveProfile,
