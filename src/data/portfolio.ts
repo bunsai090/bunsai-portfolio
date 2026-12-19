@@ -54,6 +54,18 @@ export interface FocusItem {
   detail: string;
 }
 
+export interface DeskData {
+  musicTrack: string;
+  musicArtist: string;
+  musicPlaying: boolean;
+  musicUrl: string;
+  shippedNote: string;
+  shippedAt: string;
+  editorSetup: string;
+  hardwareSetup: string;
+  terminalShell: string;
+}
+
 export interface ProfileData {
   fullName: string;
   shortName: string;
@@ -142,6 +154,18 @@ export const CURRENT_FOCUS: FocusItem[] = [
       'Building real-time dashboards and workflow automation backed by Firebase, Node.js, and relational databases.',
   },
 ];
+
+export const DEFAULT_DESK: DeskData = {
+  musicTrack: 'Kalapastangan',
+  musicArtist: 'fitterkarma',
+  musicPlaying: true,
+  musicUrl: 'https://open.spotify.com/search/kalapastangan/tracks',
+  shippedNote: '3D Hire Me ID card, Atelier Pass QR & Solar icon pass',
+  shippedAt: 'Dec 2026',
+  editorSetup: 'VS Code · Antigravity',
+  hardwareSetup: 'Custom PC · TESDA CSS Tuned',
+  terminalShell: 'React 19 · TS · Tailwind v4',
+};
 
 export const PROJECTS: ProjectItem[] = [
   {

@@ -103,7 +103,7 @@ export function AtelierIdCardFront({
   const { isHydratingInitial } = usePortfolio();
   return (
     <div
-      className={`relative flex h-[515px] w-[312px] flex-col items-center justify-between overflow-hidden rounded-2xl border border-[#D4A359]/45 bg-gradient-to-b from-[#18181c] via-[#121215] to-[#0d0d0f] px-5 py-6 text-center shadow-[0_24px_54px_rgba(0,0,0,0.58)] sm:w-[324px] ${className}`}
+      className={`relative flex h-[472px] w-[304px] flex-col items-center justify-between overflow-hidden rounded-2xl border border-[#D4A359]/45 bg-gradient-to-b from-[#18181c] via-[#121215] to-[#0d0d0f] px-5 py-5 text-center shadow-[0_24px_54px_rgba(0,0,0,0.58)] sm:h-[515px] sm:w-[324px] sm:py-6 ${className}`}
     >
       {/* Dynamic brushed-brass 3D specular gloss */}
       {glossStyle && (
@@ -169,7 +169,7 @@ export function AtelierIdCardFront({
           {isHydratingInitial ? (
             <div
               aria-hidden="true"
-              className="h-34 w-34 animate-pulse rounded-xl bg-[#24242a]"
+              className="h-28 w-28 animate-pulse rounded-xl bg-[#24242a] sm:h-34 sm:w-34"
             />
           ) : (
             <img
@@ -177,7 +177,7 @@ export function AtelierIdCardFront({
               alt={profile.fullName}
               width={140}
               height={140}
-              className="h-34 w-34 rounded-xl object-cover object-top"
+              className="h-28 w-28 rounded-xl object-cover object-top sm:h-34 sm:w-34"
             />
           )}
         </div>
@@ -276,7 +276,7 @@ export function AtelierIdCardBack({
 
   return (
     <div
-      className={`relative flex h-[515px] w-[312px] flex-col items-center justify-between overflow-hidden rounded-2xl border border-[#D4A359]/45 bg-gradient-to-b from-[#18181c] via-[#121215] to-[#0d0d0f] px-5 py-5 text-center shadow-[0_24px_54px_rgba(0,0,0,0.58)] sm:w-[324px] ${className}`}
+      className={`relative flex h-[472px] w-[304px] flex-col items-center justify-between overflow-hidden rounded-2xl border border-[#D4A359]/45 bg-gradient-to-b from-[#18181c] via-[#121215] to-[#0d0d0f] px-4 py-4 text-center shadow-[0_24px_54px_rgba(0,0,0,0.58)] sm:h-[515px] sm:w-[324px] sm:px-5 sm:py-5 ${className}`}
     >
       {/* Dynamic brushed-brass 3D specular gloss */}
       {glossStyle && (
@@ -313,7 +313,7 @@ export function AtelierIdCardBack({
         <div className="rounded-xl border border-[#D4A359]/45 bg-[#F6F3EC] p-2 shadow-[0_10px_28px_rgba(0,0,0,0.45)]">
           <svg
             viewBox={`0 0 ${qrResult.size} ${qrResult.size}`}
-            className="h-30 w-30"
+            className="h-24 w-24 sm:h-30 sm:w-30"
             shapeRendering="crispEdges"
             role="img"
             aria-label={`Scannable QR code for ${qrCaption}`}
@@ -497,7 +497,7 @@ export function Atelier3DIdCard({
         onPointerLeave={handlePointerLeave}
         onClick={onToggleFlip}
         title="Click card to flip between Front & Back"
-        className="atelier-id-scene h-[515px] w-[312px] cursor-pointer select-none sm:w-[324px]"
+        className="atelier-id-scene h-[472px] w-[304px] cursor-pointer select-none sm:h-[515px] sm:w-[324px]"
       >
         <div
           style={{ transform: transformValue }}
@@ -508,7 +508,7 @@ export function Atelier3DIdCard({
           <div
             aria-hidden={flipped}
             className={`atelier-id-face ${
-              flipped ? 'pointer-events-none' : 'pointer-events-auto'
+              flipped ? 'is-hidden pointer-events-none' : 'is-active pointer-events-auto'
             }`}
           >
             <AtelierIdCardFront
@@ -521,7 +521,7 @@ export function Atelier3DIdCard({
           <div
             aria-hidden={!flipped}
             className={`atelier-id-face atelier-id-face-back ${
-              flipped ? 'pointer-events-auto' : 'pointer-events-none'
+              flipped ? 'is-active pointer-events-auto' : 'is-hidden pointer-events-none'
             }`}
           >
             <AtelierIdCardBack

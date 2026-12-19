@@ -26,6 +26,7 @@ import type { CertificateItem, ProjectItem } from '@/data/portfolio';
 import { LAB_ITEMS, type LabCategory, type LabItemMeta } from '@/data/labItems';
 import { HeroWorkbenchCard } from '@/components/home/HeroWorkbenchCard';
 import { GitHubActivityCard } from '@/components/home/GitHubActivityCard';
+import { CurrentlyOnDeskCard } from '@/components/home/CurrentlyOnDeskCard';
 import { CertificateLightbox } from '@/components/modals/CertificateLightbox';
 import { ProjectDrawer } from '@/components/modals/ProjectDrawer';
 import { PortraitLightbox, type ZoomPhoto } from '@/components/modals/PortraitLightbox';
@@ -461,6 +462,9 @@ export function HomePage() {
 
           {/* Live GitHub Contributions Graph */}
           <GitHubActivityCard />
+
+          {/* Currently on My Desk (Music, Build Log & Specs) */}
+          <CurrentlyOnDeskCard />
 
           {/* Current Engineering Focus */}
           <section aria-labelledby="focus-heading" className="atelier-card p-5">
