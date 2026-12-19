@@ -2,24 +2,30 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { LoaderIcon, PlusIcon, SaveIcon, TrashIcon } from '@/components/icons/SolarIcons';
 import { toast } from 'sonner';
 import { usePortfolio } from '@/context/PortfolioContext';
-import type { FocusItem, ProfileData, SocialLink } from '@/data/portfolio';
+import type { DeskData, FocusItem, ProfileData, SocialLink } from '@/data/portfolio';
 import { MediaUploadButton } from '@/components/admin/MediaUploadButton';
 
 export function ProfileEditor() {
-  const { profile, currentFocus, saveProfile } = usePortfolio();
+  const { profile, currentFocus, desk, saveProfile } = usePortfolio();
   const [form, setForm] = useState<ProfileData>(profile);
   const [focusItems, setFocusItems] = useState<FocusItem[]>(currentFocus);
+  const [deskForm, setDeskForm] = useState<DeskData>(desk);
   const [interestsInput, setInterestsInput] = useState(profile.interests.join(', '));
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     setForm(profile);
     setFocusItems(currentFocus);
+    setDeskForm(desk);
     setInterestsInput(profile.interests.join(', '));
-  }, [profile, currentFocus]);
+  }, [profile, currentFocus, desk]);
 
   const updateField = <K extends keyof ProfileData>(key: K, value: ProfileData[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const updateDeskField = <K extends keyof DeskData>(key: K, value: DeskData[K]) => {
+    setDeskForm((prev) => ({ ...prev, [key]: value }));
   };
 
   const handleParagraphChange = (idx: number, value: string) => {
@@ -49,6 +55,7 @@ export function ProfileEditor() {
   const persistProfile = async (
     nextForm: ProfileData,
     nextFocus: FocusItem[],
+    nextDesk: DeskData,
     successMessage: string
   ) => {
     setSaving(true);
@@ -72,7 +79,18 @@ export function ProfileEditor() {
           aboutParagraphs: cleanedParagraphs,
           socials: cleanedSocials,
         },
-        cleanedFocus
+        cleanedFocus,
+        {
+          ...nextDesk,
+          musicTrack: nextDesk.musicTrack.trim(),
+          musicArtist: nextDesk.musicArtist.trim(),
+          musicUrl: nextDesk.musicUrl.trim(),
+          shippedNote: nextDesk.shippedNote.trim(),
+          shippedAt: nextDesk.shippedAt.trim(),
+          editorSetup: nextDesk.editorSetup.trim(),
+          hardwareSetup: nextDesk.hardwareSetup.trim(),
+          terminalShell: nextDesk.terminalShell.trim(),
+        }
       );
       toast.success(successMessage);
     } catch (err) {
@@ -85,7 +103,7 @@ export function ProfileEditor() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    await persistProfile(form, focusItems, 'Profile and focus details saved');
+    await persistProfile(form, focusItems, deskForm, 'Profile, desk, and focus details saved');
   };
 
   const handlePortraitUploaded = async (
@@ -95,7 +113,7 @@ export function ProfileEditor() {
   ) => {
     const nextForm = { ...form, [field]: url };
     setForm(nextForm);
-    await persistProfile(nextForm, focusItems, `${label} saved to Supabase`);
+    await persistProfile(nextForm, focusItems, deskForm, `${label} saved to Supabase`);
   };
 
   return (
@@ -624,6 +642,138 @@ export function ProfileEditor() {
               />
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Currently on My Desk & Music */}
+      <section className="atelier-card p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-display text-lg font-semibold text-ink">
+              Currently on My Desk &amp; Music
+            </h2>
+            <p className="mt-1 text-xs text-ink-muted">
+              Shown in the home sidebar: currently listening track, latest shipped changelog, and workstation specs.
+            </p>
+          </div>
+
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-canvas px-3 py-1.5 text-xs font-medium text-ink-secondary">
+            <input
+              type="checkbox"
+              checked={deskForm.musicPlaying}
+              onChange={(e) => updateDeskField('musicPlaying', e.target.checked)}
+              className="accent-[var(--accent)]"
+            />
+            <span>Playing now</span>
+          </label>
+        </div>
+
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="desk-track" className="block text-xs font-medium text-ink-secondary">
+              Track Title
+            </label>
+            <input
+              id="desk-track"
+              type="text"
+              value={deskForm.musicTrack}
+              onChange={(e) => updateDeskField('musicTrack', e.target.value)}
+              className="mt-1 w-full rounded-lg border border-border bg-canvas px-3 py-2 text-sm text-ink"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="desk-artist" className="block text-xs font-medium text-ink-secondary">
+              Artist
+            </label>
+            <input
+              id="desk-artist"
+              type="text"
+              value={deskForm.musicArtist}
+              onChange={(e) => updateDeskField('musicArtist', e.target.value)}
+              className="mt-1 w-full rounded-lg border border-border bg-canvas px-3 py-2 text-sm text-ink"
+            />
+          </div>
+
+          <div className="sm:col-span-2">
+            <label htmlFor="desk-music-url" className="block text-xs font-medium text-ink-secondary">
+              Spotify / Music Link (optional)
+            </label>
+            <input
+              id="desk-music-url"
+              type="url"
+              value={deskForm.musicUrl}
+              onChange={(e) => updateDeskField('musicUrl', e.target.value)}
+              placeholder="https://open.spotify.com/..."
+              className="mt-1 w-full rounded-lg border border-border bg-canvas px-3 py-2 text-xs text-ink"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="desk-shipped-note" className="block text-xs font-medium text-ink-secondary">
+              Latest Shipped Note
+            </label>
+            <input
+              id="desk-shipped-note"
+              type="text"
+              value={deskForm.shippedNote}
+              onChange={(e) => updateDeskField('shippedNote', e.target.value)}
+              className="mt-1 w-full rounded-lg border border-border bg-canvas px-3 py-2 text-sm text-ink"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="desk-shipped-at" className="block text-xs font-medium text-ink-secondary">
+              Shipped Date / Tag
+            </label>
+            <input
+              id="desk-shipped-at"
+              type="text"
+              value={deskForm.shippedAt}
+              onChange={(e) => updateDeskField('shippedAt', e.target.value)}
+              placeholder="Dec 2026"
+              className="mt-1 w-full rounded-lg border border-border bg-canvas px-3 py-2 text-sm text-ink"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="desk-editor" className="block text-xs font-medium text-ink-secondary">
+              Editor / IDE
+            </label>
+            <input
+              id="desk-editor"
+              type="text"
+              value={deskForm.editorSetup}
+              onChange={(e) => updateDeskField('editorSetup', e.target.value)}
+              className="mt-1 w-full rounded-lg border border-border bg-canvas px-3 py-2 text-xs text-ink"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="desk-hardware" className="block text-xs font-medium text-ink-secondary">
+              System / Hardware
+            </label>
+            <input
+              id="desk-hardware"
+              type="text"
+              value={deskForm.hardwareSetup}
+              onChange={(e) => updateDeskField('hardwareSetup', e.target.value)}
+              className="mt-1 w-full rounded-lg border border-border bg-canvas px-3 py-2 text-xs text-ink"
+            />
+          </div>
+
+          <div className="sm:col-span-2">
+            <label htmlFor="desk-stack" className="block text-xs font-medium text-ink-secondary">
+              Active Stack
+            </label>
+            <input
+              id="desk-stack"
+              type="text"
+              value={deskForm.terminalShell}
+              onChange={(e) => updateDeskField('terminalShell', e.target.value)}
+              className="mt-1 w-full rounded-lg border border-border bg-canvas px-3 py-2 text-xs text-ink"
+            />
+          </div>
         </div>
       </section>
 
