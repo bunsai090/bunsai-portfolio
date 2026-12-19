@@ -11,11 +11,13 @@ import {
 import {
   CERTIFICATES,
   CURRENT_FOCUS,
+  DEFAULT_DESK,
   EXPERIENCE,
   PROFILE,
   PROJECTS,
   SKILL_GROUPS,
   type CertificateItem,
+  type DeskData,
   type ExperienceItem,
   type FocusItem,
   type ProfileData,
@@ -68,12 +70,40 @@ function asSocialArray(value: unknown): SocialLink[] {
 function asFocusArray(value: unknown): FocusItem[] {
   if (!Array.isArray(value)) return [];
   return value
-    .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
+    .filter(
+      (item): item is Record<string, unknown> =>
+        Boolean(item && typeof item === 'object' && !(item as Record<string, unknown>).__desk)
+    )
     .map((item) => ({
       title: String(item.title ?? ''),
       detail: String(item.detail ?? ''),
     }))
     .filter((item) => item.title);
+}
+
+function asDeskData(value: unknown): DeskData {
+  if (!Array.isArray(value)) return DEFAULT_DESK;
+  const raw = value.find(
+    (item): item is Record<string, unknown> =>
+      Boolean(item && typeof item === 'object' && (item as Record<string, unknown>).__desk === true)
+  );
+  if (!raw) return DEFAULT_DESK;
+  return {
+    musicTrack: String(raw.musicTrack ?? DEFAULT_DESK.musicTrack),
+    musicArtist: String(raw.musicArtist ?? DEFAULT_DESK.musicArtist),
+    musicPlaying:
+      typeof raw.musicPlaying === 'boolean' ? raw.musicPlaying : DEFAULT_DESK.musicPlaying,
+    musicUrl: safeHref(raw.musicUrl) || DEFAULT_DESK.musicUrl,
+    shippedNote: String(raw.shippedNote ?? DEFAULT_DESK.shippedNote),
+    shippedAt: String(raw.shippedAt ?? DEFAULT_DESK.shippedAt),
+    editorSetup: String(raw.editorSetup ?? DEFAULT_DESK.editorSetup),
+    hardwareSetup: String(raw.hardwareSetup ?? DEFAULT_DESK.hardwareSetup),
+    terminalShell: String(raw.terminalShell ?? DEFAULT_DESK.terminalShell),
+  };
+}
+
+function serializeFocusWithDesk(focus: FocusItem[], desk: DeskData) {
+  return [...focus, { __desk: true, ...desk }];
 }
 
 function toSlug(input: string): string {
@@ -88,6 +118,7 @@ const PORTFOLIO_CACHE_KEY = 'atelier_portfolio_snapshot_v1';
 interface PortfolioSnapshot {
   profile: ProfileData;
   currentFocus: FocusItem[];
+  desk: DeskData;
   projects: ProjectItem[];
   experience: ExperienceItem[];
   skillGroups: SkillGroup[];
@@ -127,6 +158,14 @@ function readCachedSnapshot(): PortfolioSnapshot | null {
         Array.isArray(parsed.currentFocus) && parsed.currentFocus.length > 0
           ? parsed.currentFocus
           : CURRENT_FOCUS,
+      desk:
+        parsed.desk && typeof parsed.desk === 'object'
+          ? {
+              ...DEFAULT_DESK,
+              ...parsed.desk,
+              musicUrl: safeHref(parsed.desk.musicUrl) || DEFAULT_DESK.musicUrl,
+            }
+          : DEFAULT_DESK,
       projects:
         Array.isArray(parsed.projects) && parsed.projects.length > 0
           ? parsed.projects
@@ -162,6 +201,7 @@ function writeCachedSnapshot(snapshot: PortfolioSnapshot) {
 interface PortfolioContextValue {
   profile: ProfileData;
   currentFocus: FocusItem[];
+  desk: DeskData;
   projects: ProjectItem[];
   experience: ExperienceItem[];
   skillGroups: SkillGroup[];
@@ -171,7 +211,11 @@ interface PortfolioContextValue {
   source: 'supabase' | 'fallback';
   hasDatabaseData: boolean;
   refresh: () => Promise<void>;
-  saveProfile: (nextProfile: ProfileData, nextFocus: FocusItem[]) => Promise<void>;
+  saveProfile: (
+    nextProfile: ProfileData,
+    nextFocus: FocusItem[],
+    nextDesk?: DeskData
+  ) => Promise<void>;
   saveProject: (project: Omit<ProjectItem, 'id'> & { id?: string }) => Promise<void>;
   deleteProject: (id: string) => Promise<void>;
   saveExperience: (item: Omit<ExperienceItem, 'id'> & { id?: string }) => Promise<void>;
@@ -192,6 +236,9 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
   );
   const [currentFocus, setCurrentFocus] = useState<FocusItem[]>(
     () => initialCache?.currentFocus ?? CURRENT_FOCUS
+  );
+  const [desk, setDesk] = useState<DeskData>(
+    () => initialCache?.desk ?? DEFAULT_DESK
   );
   const [projects, setProjects] = useState<ProjectItem[]>(
     () => initialCache?.projects ?? PROJECTS
@@ -240,6 +287,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       let anyDbRows = false;
       let nextProfile = PROFILE;
       let nextFocus = CURRENT_FOCUS;
+      let nextDesk = DEFAULT_DESK;
       let nextProjects = PROJECTS;
       let nextExperience = EXPERIENCE;
       let nextSkillGroups = SKILL_GROUPS;
@@ -283,6 +331,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
         };
         const focusList = asFocusArray(row.current_focus);
         nextFocus = focusList.length > 0 ? focusList : CURRENT_FOCUS;
+        nextDesk = asDeskData(row.current_focus);
       }
 
       if (!projectsRes.error && projectsRes.data && projectsRes.data.length > 0) {
@@ -346,6 +395,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
 
       setProfile(nextProfile);
       setCurrentFocus(nextFocus);
+      setDesk(nextDesk);
       setProjects(nextProjects);
       setExperience(nextExperience);
       setSkillGroups(nextSkillGroups);
@@ -358,6 +408,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
         writeCachedSnapshot({
           profile: nextProfile,
           currentFocus: nextFocus,
+          desk: nextDesk,
           projects: nextProjects,
           experience: nextExperience,
           skillGroups: nextSkillGroups,
@@ -384,8 +435,9 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
   };
 
   const saveProfile = useCallback(
-    async (nextProfile: ProfileData, nextFocus: FocusItem[]) => {
+    async (nextProfile: ProfileData, nextFocus: FocusItem[], nextDesk?: DeskData) => {
       const client = requireClient();
+      const deskPayload = nextDesk ?? desk;
       const { error } = await client.from('site_profile').upsert(
         {
           id: 1,
@@ -408,7 +460,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
           email: nextProfile.email,
           phone: nextProfile.phone,
           socials: nextProfile.socials,
-          current_focus: nextFocus,
+          current_focus: serializeFocusWithDesk(nextFocus, deskPayload),
           updated_at: new Date().toISOString(),
         },
         { onConflict: 'id' }
@@ -416,7 +468,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       if (error) throw new Error(error.message);
       await refresh();
     },
-    [refresh]
+    [refresh, desk]
   );
 
   const saveProject = useCallback(
@@ -614,7 +666,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
         email: PROFILE.email,
         phone: PROFILE.phone,
         socials: PROFILE.socials,
-        current_focus: CURRENT_FOCUS,
+        current_focus: serializeFocusWithDesk(CURRENT_FOCUS, DEFAULT_DESK),
         updated_at: new Date().toISOString(),
       },
       { onConflict: 'id' }
@@ -692,6 +744,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     () => ({
       profile,
       currentFocus,
+      desk,
       projects,
       experience,
       skillGroups,
@@ -715,6 +768,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     [
       profile,
       currentFocus,
+      desk,
       projects,
       experience,
       skillGroups,
